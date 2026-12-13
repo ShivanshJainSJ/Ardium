@@ -43,11 +43,11 @@ export default function ContactPage() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('hello@ardium.in');
+      await navigator.clipboard.writeText('hello@ardium.tech');
     } catch {
       // ignore clipboard errors
     }
-    setToast('Copied hello@ardium.in');
+    setToast('Copied hello@ardium.tech');
     window.setTimeout(() => setToast(''), 2500);
   };
 
@@ -108,13 +108,13 @@ export default function ContactPage() {
       } else {
         setStatus({
           type: 'error',
-          message: result.message || 'Unable to submit right now. Please email hello@ardium.in directly.',
+          message: result.message || 'Unable to submit right now. Please email hello@ardium.tech directly.',
         });
       }
     } catch {
       setStatus({
         type: 'error',
-        message: 'Network error while sending. Please chat on WhatsApp or email hello@ardium.in.',
+        message: 'Network error while sending. Please chat on WhatsApp or email hello@ardium.tech.',
       });
     } finally {
       setSubmitting(false);
@@ -141,8 +141,8 @@ export default function ContactPage() {
               <div>
                 <span className="mono-label">DIRECT EMAIL</span>
                 <div className="copy-row">
-                  <a href="mailto:sjshivanshjain@gmail.com" style={{ fontSize: '16px', fontWeight: 500 }}>
-                    sjshivanshjain@gmail.com
+                  <a href="mailto:hello@ardium.tech" style={{ fontSize: '16px', fontWeight: 500 }}>
+                    hello@ardium.tech
                   </a>
                   <button type="button" className="copy-btn" onClick={handleCopyEmail}>
                     Copy

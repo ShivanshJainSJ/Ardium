@@ -7,11 +7,11 @@ export default function Footer() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('hello@ardium.in');
+      await navigator.clipboard.writeText('hello@ardium.tech');
     } catch {
       // fallback silently
     }
-    setToast('Copied hello@ardium.in');
+    setToast('Copied hello@ardium.tech');
     window.setTimeout(() => setToast(''), 2500);
   };
 
@@ -56,9 +56,9 @@ export default function Footer() {
                 type="button"
                 className="footer-copy-email"
                 onClick={handleCopyEmail}
-                title="Click to copy hello@ardium.in"
+                title="Click to copy hello@ardium.tech"
               >
-                hello@ardium.in
+                hello@ardium.tech
               </button>
             </li>
             <li>
