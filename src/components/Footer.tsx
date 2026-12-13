@@ -1,0 +1,89 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import ArdiumLogoSvg from './ArdiumLogoSvg';
+
+export default function Footer() {
+  const [toast, setToast] = useState('');
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('hello@ardium.in');
+    } catch {
+      // fallback silently
+    }
+    setToast('Copied hello@ardium.in');
+    window.setTimeout(() => setToast(''), 2500);
+  };
+
+  const handleReplayIntro = () => {
+    window.location.href = '/';
+  };
+
+  return (
+    <footer className="footer">
+      {/* Oversized Subtle Watermark Above 3-Column Footer */}
+      <div className="footer-watermark-wrap" aria-hidden="true">
+        <span className="footer-watermark">ardium</span>
+      </div>
+
+      <div className="container footer-grid">
+        {/* Brand Column */}
+        <div>
+          <Link to="/" className="nav-brand" aria-label="ardium home">
+            <ArdiumLogoSvg size={24} />
+            <span className="nav-wordmark">ardium</span>
+          </Link>
+          <p className="footer-tagline">Engineered in India.</p>
+        </div>
+
+        {/* Navigation Column */}
+        <div>
+          <span className="mono-label footer-col-title">NAVIGATION</span>
+          <ul className="footer-nav-list">
+            <li><Link to="/solutions">Solutions</Link></li>
+            <li><Link to="/products">Products</Link></li>
+            <li><Link to="/about">About</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
+          </ul>
+        </div>
+
+        {/* Direct Contact Column */}
+        <div>
+          <span className="mono-label footer-col-title">DIRECT CONTACT</span>
+          <ul className="footer-nav-list">
+            <li>
+              <button
+                type="button"
+                className="footer-copy-email"
+                onClick={handleCopyEmail}
+                title="Click to copy hello@ardium.in"
+              >
+                hello@ardium.in
+              </button>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/917900921775?text=Hi%20Ardium%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp &rarr;
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="container footer-bottom">
+        <span>&copy; 2026 ardium. All rights reserved.</span>
+        <span className="mono-badge">SOFTWARE &amp; AI COMPANY</span>
+      </div>
+
+      {toast && (
+        <div className="toast" role="status" aria-live="polite">
+          {toast}
+        </div>
+      )}
+    </footer>
+  );
+}
