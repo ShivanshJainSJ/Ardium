@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ArdiumLogoSvg from './ArdiumLogoSvg';
+import SocialLinks from './SocialLinks';
 
 export default function Footer() {
   const [toast, setToast] = useState('');
@@ -71,6 +72,7 @@ export default function Footer() {
               </a>
             </li>
           </ul>
+          <SocialLinks className="footer-socials" />
         </div>
       </div>
 

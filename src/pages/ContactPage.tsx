@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import SocialLinks from '../components/SocialLinks';
 
 const PROJECT_TYPES = [
   'Web / Mobile App',
@@ -170,6 +171,11 @@ export default function ContactPage() {
                 <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginTop: '4px' }}>
                   You&apos;ll hear back directly from Shivansh or Aagam.
                 </p>
+              </div>
+
+              <div className="contact-block">
+                <span className="mono-label" style={{ marginBottom: '12px' }}>FOLLOW ARDIUM</span>
+                <SocialLinks />
               </div>
             </aside>
 

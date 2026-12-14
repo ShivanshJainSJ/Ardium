@@ -1547,6 +1547,36 @@ h1, h2, h3, h4 {
   transition: color var(--t-fast);
 }
 
+/* Social Links */
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-socials {
+  margin-top: 16px;
+}
+
+.social-icon-link {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+.social-icon-link:hover {
+  color: #5950fc;
+  border-color: rgba(89, 80, 252, 0.55);
+  transform: translateY(-1px);
+}
+
 .footer-bottom {
   display: flex;
   align-items: center;
