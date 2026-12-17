@@ -1,12 +1,48 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import Reveal from '../components/Reveal';
 import { SERVICE_CATEGORIES } from '../data/services';
 
 export default function ServicesPage() {
+  const { serviceId } = useParams<{ serviceId?: string }>();
+  const [activeSection, setActiveSection] = useState<string>(serviceId || SERVICE_CATEGORIES[0].id);
+
+  useEffect(() => {
+    if (!serviceId) return;
+    setActiveSection(serviceId);
+    const target = document.getElementById(serviceId);
+    if (target) {
+      window.setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+  }, [serviceId]);
+
+  useEffect(() => {
+    const sections = SERVICE_CATEGORIES.map((c) => document.getElementById(c.id)).filter(
+      Boolean
+    ) as HTMLElement[];
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-140px 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero" style={{ borderBottom: 'none', paddingBottom: '40px' }}>
         <div className="container">
           <span className="mono-badge section-eyebrow">ARDIUM SERVICES // COMPLETE CATALOGUE</span>
           <h1 className="page-title">
@@ -15,24 +51,36 @@ export default function ServicesPage() {
           <p className="page-subtitle">
             Explore our eight service categories below. Final scope, timeline, and pricing depend on your specific requirements and selected package.
           </p>
+        </div>
+      </section>
 
-          {/* Category Jump Links */}
+      {/* Sticky Category Bar */}
+      <div className="service-sticky-bar">
+        <div className="container">
           <nav className="service-jump-nav" aria-label="Service categories">
             {SERVICE_CATEGORIES.map((cat) => (
-              <a key={cat.id} href={`#${cat.id}`} className="service-jump-pill">
+              <Link
+                key={cat.id}
+                to={`/services/${cat.id}`}
+                className={`service-jump-pill${activeSection === cat.id ? ' active' : ''}`}
+              >
                 <span className="mono-label" style={{ display: 'inline', color: '#6E72FF', marginRight: '6px' }}>
                   {cat.num}
                 </span>
                 {cat.shortTitle}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
-      </section>
+      </div>
 
       {/* Detailed Service Categories */}
       {SERVICE_CATEGORIES.map((cat) => (
-        <section key={cat.id} id={cat.id} className="section-editorial section-bordered">
+        <section
+          key={cat.id}
+          id={cat.id}
+          className={`section-editorial section-bordered${activeSection === cat.id ? ' service-section-focused' : ''}`}
+        >
           <div className="container">
             <Reveal>
               <div className="service-detail-layout">
@@ -48,14 +96,15 @@ export default function ServicesPage() {
                   <p className="service-scope-note">
                     Note: Final deliverables and timeline depend on your selected scope and feasibility review.
                   </p>
-                  <Link
-                    to="/contact"
-                    state={{ presetCategory: cat.contactCategory }}
-                    className="btn btn-mono"
-                    style={{ marginTop: '24px' }}
-                  >
-                    Inquire about {cat.shortTitle} &rarr;
-                  </Link>
+                  <div className="hero-actions" style={{ marginTop: '24px' }}>
+                    <Link
+                      to={`/contact?service=${encodeURIComponent(cat.contactCategory)}`}
+                      state={{ presetCategory: cat.contactCategory }}
+                      className="btn btn-mono"
+                    >
+                      Inquire about {cat.shortTitle} &rarr;
+                    </Link>
+                  </div>
                 </div>
 
                 {/* Right Column: Offerings, Deliverables, Suitable For & FAQ */}
@@ -119,21 +168,16 @@ export default function ServicesPage() {
                   Not sure which service you need? Tell us your idea.
                 </h2>
                 <p className="section-desc">
-                  Describe your goal in simple words—we will recommend the most practical approach.
+                  Describe your goal in simple words—or use our quick Project Estimator to outline your requirements.
                 </p>
               </div>
               <div className="hero-actions" style={{ marginBottom: 0 }}>
                 <Link to="/contact" className="btn btn-mono">
                   Start a Project &rarr;
                 </Link>
-                <a
-                  href="https://wa.me/917900921775?text=Hi%20Ardium%2C%20I%27d%20like%20help%20choosing%20the%20right%20service."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary"
-                >
-                  Chat on WhatsApp
-                </a>
+                <Link to="/estimator" className="btn btn-secondary">
+                  Try Project Estimator
+                </Link>
               </div>
             </div>
           </Reveal>

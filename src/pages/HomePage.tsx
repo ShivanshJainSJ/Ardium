@@ -1,8 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import HeroBrandDisplay from '../components/HeroBrandDisplay';
+import PortfolioSection from '../components/PortfolioSection';
 import Reveal from '../components/Reveal';
 import { SERVICE_CATEGORIES } from '../data/services';
+
+const HUB_NODES = [
+  {
+    id: 'web',
+    label: 'Websites & Apps',
+    detail: 'Business sites, e-commerce, portals, and Android/iOS apps.',
+  },
+  {
+    id: 'software',
+    label: 'Custom Software',
+    detail: 'Billing, inventory, CRM, and internal management dashboards.',
+  },
+  {
+    id: 'ai',
+    label: 'AI & Automation',
+    detail: 'WhatsApp auto-replies, document chatbots, and workflow sync.',
+  },
+  {
+    id: 'creative',
+    label: 'Design, Video & Audio',
+    detail: 'Logos, ad creatives, promo reels, explainer videos, and voiceovers.',
+  },
+];
 
 const VALUE_PROPS = [
   {
@@ -210,6 +234,18 @@ function ServiceIcon({ index }: { index: number }) {
 
 export default function HomePage() {
   const [openFaq, setOpenFaq] = useState(0);
+  const [activeHubIdx, setActiveHubIdx] = useState(0);
+  const [hubPaused, setHubPaused] = useState(false);
+
+  useEffect(() => {
+    if (hubPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveHubIdx((prev) => (prev + 1) % HUB_NODES.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [hubPaused]);
+
+  const activeHubNode = HUB_NODES[activeHubIdx];
 
   return (
     <>
@@ -236,34 +272,107 @@ export default function HomePage() {
                 <Link to="/services" className="btn btn-secondary">
                   Explore Our Services
                 </Link>
+                <Link to="/estimator" className="editorial-link" style={{ marginTop: 0, marginLeft: '6px' }}>
+                  Project Estimator &rarr;
+                </Link>
               </div>
             </div>
 
-            {/* Restrained Connected Digital Services Visual */}
-            <div className="hero-visual-panel" aria-label="Connected digital services overview">
+            {/* Animated Connected Digital Services Diagram */}
+            <div
+              className="hero-visual-panel"
+              aria-label="Connected digital services overview"
+              onMouseEnter={() => setHubPaused(true)}
+              onMouseLeave={() => setHubPaused(false)}
+            >
               <div className="hero-visual-top">
                 <span className="mono-badge">BIG IDEAS DESERVE AFFORDABLE SOLUTIONS</span>
+                <span className="hub-live-dot" aria-hidden="true" />
               </div>
-              <div className="connected-hub">
+
+              <div className="connected-hub-v2">
                 <div className="hub-row">
-                  <span className="hub-pill">Websites &amp; Apps</span>
-                  <span className="hub-pill">Custom Software</span>
+                  {HUB_NODES.slice(0, 2).map((node, i) => {
+                    const isActive = activeHubIdx === i;
+                    return (
+                      <button
+                        key={node.id}
+                        type="button"
+                        className={`hub-pill-btn${isActive ? ' active' : ''}`}
+                        onMouseEnter={() => setActiveHubIdx(i)}
+                        onClick={() => setActiveHubIdx(i)}
+                      >
+                        <span className="hub-pill-dot" aria-hidden="true" />
+                        <span>{node.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
-                <div className="hub-connector-lines" aria-hidden="true">
-                  <span />
-                  <span />
-                </div>
-                <div className="hub-core">
-                  <span className="mono-label" style={{ color: '#6E72FF' }}>ONE PARTNER</span>
+
+                {/* Animated Top SVG Signal Paths */}
+                <svg className="hub-svg-bridge" viewBox="0 0 360 44" fill="none" aria-hidden="true">
+                  <path
+                    d="M 90 0 C 90 24, 180 18, 180 44"
+                    className={`hub-trace-base${activeHubIdx === 0 ? ' active' : ''}`}
+                  />
+                  <path
+                    d="M 90 0 C 90 24, 180 18, 180 44"
+                    className={`hub-trace-pulse${activeHubIdx === 0 ? ' active' : ''}`}
+                  />
+                  <path
+                    d="M 270 0 C 270 24, 180 18, 180 44"
+                    className={`hub-trace-base${activeHubIdx === 1 ? ' active' : ''}`}
+                  />
+                  <path
+                    d="M 270 0 C 270 24, 180 18, 180 44"
+                    className={`hub-trace-pulse${activeHubIdx === 1 ? ' active' : ''}`}
+                  />
+                </svg>
+
+                <div className="hub-core-v2">
+                  <div className="hub-core-aura" aria-hidden="true" />
+                  <span className="mono-label" style={{ color: '#8B8EFF' }}>ONE PARTNER</span>
                   <strong>From Idea to Delivery</strong>
+                  <p className="hub-core-caption">{activeHubNode.detail}</p>
                 </div>
-                <div className="hub-connector-lines" aria-hidden="true">
-                  <span />
-                  <span />
-                </div>
+
+                {/* Animated Bottom SVG Signal Paths */}
+                <svg className="hub-svg-bridge" viewBox="0 0 360 44" fill="none" aria-hidden="true">
+                  <path
+                    d="M 180 0 C 180 26, 90 20, 90 44"
+                    className={`hub-trace-base${activeHubIdx === 2 ? ' active' : ''}`}
+                  />
+                  <path
+                    d="M 180 0 C 180 26, 90 20, 90 44"
+                    className={`hub-trace-pulse${activeHubIdx === 2 ? ' active' : ''}`}
+                  />
+                  <path
+                    d="M 180 0 C 180 26, 270 20, 270 44"
+                    className={`hub-trace-base${activeHubIdx === 3 ? ' active' : ''}`}
+                  />
+                  <path
+                    d="M 180 0 C 180 26, 270 20, 270 44"
+                    className={`hub-trace-pulse${activeHubIdx === 3 ? ' active' : ''}`}
+                  />
+                </svg>
+
                 <div className="hub-row">
-                  <span className="hub-pill">AI &amp; Automation</span>
-                  <span className="hub-pill">Design, Video &amp; Audio</span>
+                  {HUB_NODES.slice(2, 4).map((node, offset) => {
+                    const idx = offset + 2;
+                    const isActive = activeHubIdx === idx;
+                    return (
+                      <button
+                        key={node.id}
+                        type="button"
+                        className={`hub-pill-btn${isActive ? ' active' : ''}`}
+                        onMouseEnter={() => setActiveHubIdx(idx)}
+                        onClick={() => setActiveHubIdx(idx)}
+                      >
+                        <span className="hub-pill-dot" aria-hidden="true" />
+                        <span>{node.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -311,7 +420,7 @@ export default function HomePage() {
           <div className="services-overview-grid">
             {SERVICE_CATEGORIES.map((cat, idx) => (
               <Reveal key={cat.id} delay={idx * 40}>
-                <Link to={`/services#${cat.id}`} className="service-overview-card">
+                <Link to={`/services/${cat.id}`} className="service-overview-card">
                   <div>
                     <div className="service-card-head">
                       <span className="service-icon-box" aria-hidden="true">
@@ -336,6 +445,26 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
+
+          {/* Prominent Project Estimator Callout */}
+          <Reveal delay={120}>
+            <div className="estimator-banner">
+              <div>
+                <span className="mono-badge" style={{ color: '#6E72FF' }}>
+                  INTERACTIVE PROJECT ESTIMATOR
+                </span>
+                <h3 className="hairline-title" style={{ fontSize: '22px', marginTop: '8px', marginBottom: '6px' }}>
+                  Not sure how to scope your project? Build a quick estimate in 2 minutes.
+                </h3>
+                <p className="hairline-desc" style={{ fontSize: '14.5px', maxWidth: '620px' }}>
+                  Pick your service, add optional features, check effort level, and get a structured scope summary with suggested milestones.
+                </p>
+              </div>
+              <Link to="/estimator" className="btn btn-mono">
+                Open Project Estimator &rarr;
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -415,6 +544,8 @@ export default function HomePage() {
       </section>
 
       {/* 7. Why Ardium? */}
+      <PortfolioSection />
+
       <section className="section-editorial section-bordered">
         <div className="container">
           <Reveal>
@@ -464,7 +595,11 @@ export default function HomePage() {
                       {isOpen ? '−' : '+'}
                     </span>
                   </button>
-                  {isOpen && <div className="faq-content">{item.a}</div>}
+                  <div className={`faq-collapse${isOpen ? ' open' : ''}`} aria-hidden={!isOpen}>
+                    <div className="faq-collapse-inner">
+                      <div className="faq-content">{item.a}</div>
+                    </div>
+                  </div>
                 </div>
               );
             })}

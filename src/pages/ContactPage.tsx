@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import SocialLinks from '../components/SocialLinks';
 
 const SERVICE_CATEGORIES = [
@@ -26,10 +26,22 @@ const BUDGET_RANGES = [
   'Not sure yet',
 ];
 
+interface ContactLocationState {
+  presetCategory?: string;
+  presetDescription?: string;
+  presetBudget?: string;
+  presetTimeline?: string;
+}
+
 export default function ContactPage() {
   const location = useLocation();
-  const state = location.state as { presetCategory?: string } | null;
-  const presetCategory = state?.presetCategory;
+  const [searchParams] = useSearchParams();
+  const state = location.state as ContactLocationState | null;
+  const queryService = searchParams.get('service');
+  const presetCategory = state?.presetCategory || queryService || undefined;
+
+  const hasPresetOptional = Boolean(state?.presetBudget || state?.presetTimeline);
+  const [showOptional, setShowOptional] = useState(hasPresetOptional);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -38,15 +50,23 @@ export default function ContactPage() {
       presetCategory && SERVICE_CATEGORIES.includes(presetCategory)
         ? presetCategory
         : SERVICE_CATEGORIES[0],
-    description: '',
+    description: state?.presetDescription || '',
     phone: '',
     organization: '',
-    budget: 'Not sure yet',
-    timeline: '',
+    budget:
+      state?.presetBudget && BUDGET_RANGES.includes(state.presetBudget)
+        ? state.presetBudget
+        : 'Not sure yet',
+    timeline: state?.presetTimeline || '',
     referenceUrl: '',
+    botcheck: '',
   });
 
-  const [status, setStatus] = useState<{ type: '' | 'success' | 'error'; message: string }>({
+  const [status, setStatus] = useState<{
+    type: '' | 'success' | 'error';
+    message: string;
+    timestamp?: string;
+  }>({
     type: '',
     message: '',
   });
@@ -88,13 +108,57 @@ export default function ContactPage() {
       return;
     }
 
-    const accessKey =
-      import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'ca43a16f-0533-459d-aba3-32a6c15b4278';
-
     setSubmitting(true);
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      // 1. Server-side validation, spam honeypot check, categorization & timestamping
+      const validationRes = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const validation = (await validationRes.json()) as {
+        ok?: boolean;
+        message?: string;
+        submittedAt?: string;
+        sanitized?: {
+          fullName: string;
+          email: string;
+          serviceCategory: string;
+          description: string;
+          phone: string;
+          organization: string;
+          budget: string;
+          timeline: string;
+          referenceUrl: string;
+        };
+      };
+
+      if (!validationRes.ok || !validation.ok || !validation.sanitized) {
+        setStatus({
+          type: 'error',
+          message: validation.message || 'Please check your form details and try again.',
+        });
+        return;
+      }
+
+      // 2. Deliver via Web3Forms using environment-configured key (no hardcoded key in source)
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+      if (!accessKey) {
+        setStatus({
+          type: 'error',
+          message:
+            'Form delivery is not configured yet. Please email hello@ardium.tech or chat on WhatsApp.',
+        });
+        return;
+      }
+
+      const s = validation.sanitized;
+      const web3Res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -102,26 +166,29 @@ export default function ContactPage() {
         },
         body: JSON.stringify({
           access_key: accessKey,
-          subject: `New Ardium Inquiry: ${formData.serviceCategory} (${formData.fullName})`,
-          from_name: formData.fullName,
-          name: formData.fullName,
-          email: formData.email,
-          service_category: formData.serviceCategory,
-          phone_whatsapp: formData.phone || 'Not provided',
-          organization: formData.organization || 'Not provided',
-          budget_range: formData.budget,
-          expected_timeline: formData.timeline || 'Not specified',
-          reference_url: formData.referenceUrl || 'None',
-          message: formData.description,
+          subject: `[Ardium] ${s.serviceCategory} — ${s.fullName}`,
+          from_name: s.fullName,
+          replyto: s.email,
+          name: s.fullName,
+          email: s.email,
+          service_category: s.serviceCategory,
+          phone_whatsapp: s.phone,
+          organization: s.organization,
+          budget_range: s.budget,
+          expected_timeline: s.timeline,
+          reference_url: s.referenceUrl,
+          submitted_at: validation.submittedAt,
+          message: s.description,
         }),
       });
 
-      const result = await response.json();
+      const web3Result = (await web3Res.json()) as { success?: boolean; message?: string };
 
-      if (response.ok && result.success) {
+      if (web3Res.ok && web3Result.success) {
         setStatus({
           type: 'success',
-          message: `Thank you, ${formData.fullName}. Your inquiry has been sent—we will review your requirements and get back to you soon.`,
+          message: `Thank you, ${s.fullName}. Your ${s.serviceCategory} inquiry has been received.`,
+          timestamp: validation.submittedAt,
         });
         setFormData({
           fullName: '',
@@ -133,19 +200,21 @@ export default function ContactPage() {
           budget: 'Not sure yet',
           timeline: '',
           referenceUrl: '',
+          botcheck: '',
         });
       } else {
         setStatus({
           type: 'error',
           message:
-            result.message ||
+            web3Result.message ||
             'Unable to send right now. Please message us on WhatsApp or email hello@ardium.tech.',
         });
       }
     } catch {
       setStatus({
         type: 'error',
-        message: 'Network error while sending. Please message us on WhatsApp or email hello@ardium.tech.',
+        message:
+          'Network error while sending. Please message us on WhatsApp or email hello@ardium.tech.',
       });
     } finally {
       setSubmitting(false);
@@ -209,6 +278,18 @@ export default function ContactPage() {
             {/* Right Column: Lead-Generation Form */}
             <div className="contact-form-card">
               <form className="contact-form" onSubmit={handleSubmit} noValidate>
+                {/* Honeypot spam protection */}
+                <input
+                  type="text"
+                  name="botcheck"
+                  value={formData.botcheck}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px' }}
+                />
+
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="fullName" className="form-label">Full name *</label>
@@ -239,96 +320,21 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="serviceCategory" className="form-label">Service category *</label>
-                    <select
-                      id="serviceCategory"
-                      name="serviceCategory"
-                      className="form-select"
-                      value={formData.serviceCategory}
-                      onChange={handleChange}
-                    >
-                      {SERVICE_CATEGORIES.map((cat) => (
-                        <option key={cat} value={cat}>
-                          {cat}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="budget" className="form-label">Budget range (optional)</label>
-                    <select
-                      id="budget"
-                      name="budget"
-                      className="form-select"
-                      value={formData.budget}
-                      onChange={handleChange}
-                    >
-                      {BUDGET_RANGES.map((range) => (
-                        <option key={range} value={range}>
-                          {range}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="phone" className="form-label">Phone / WhatsApp (optional)</label>
-                    <input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      className="form-input"
-                      placeholder="+91 98765 43210"
-                      value={formData.phone}
-                      onChange={handleChange}
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="organization" className="form-label">Business / Organization (optional)</label>
-                    <input
-                      id="organization"
-                      name="organization"
-                      type="text"
-                      className="form-input"
-                      placeholder="Company, startup, or personal"
-                      value={formData.organization}
-                      onChange={handleChange}
-                    />
-                  </div>
-                </div>
-
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="timeline" className="form-label">Expected timeline (optional)</label>
-                    <input
-                      id="timeline"
-                      name="timeline"
-                      type="text"
-                      className="form-input"
-                      placeholder="e.g. Within 2–4 weeks"
-                      value={formData.timeline}
-                      onChange={handleChange}
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="referenceUrl" className="form-label">Reference website / link (optional)</label>
-                    <input
-                      id="referenceUrl"
-                      name="referenceUrl"
-                      type="url"
-                      className="form-input"
-                      placeholder="https://..."
-                      value={formData.referenceUrl}
-                      onChange={handleChange}
-                    />
-                  </div>
+                <div className="form-group">
+                  <label htmlFor="serviceCategory" className="form-label">Service category *</label>
+                  <select
+                    id="serviceCategory"
+                    name="serviceCategory"
+                    className="form-select"
+                    value={formData.serviceCategory}
+                    onChange={handleChange}
+                  >
+                    {SERVICE_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div className="form-group">
@@ -344,18 +350,115 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                  Budget options are inquiry ranges to help understand your goals—final quotes are confirmed after reviewing project scope and feasibility.
-                </p>
+                <div>
+                  <button
+                    type="button"
+                    className="optional-toggle-btn"
+                    aria-expanded={showOptional}
+                    onClick={() => setShowOptional((prev) => !prev)}
+                  >
+                    <span>
+                      {showOptional
+                        ? '− Hide optional details'
+                        : '+ Add optional details (phone, budget, timeline)'}
+                    </span>
+                  </button>
+                </div>
+
+                {showOptional && (
+                  <div className="optional-fields-box">
+                    <div className="form-row">
+                      <div className="form-group">
+                        <label htmlFor="phone" className="form-label">Phone / WhatsApp (optional)</label>
+                        <input
+                          id="phone"
+                          name="phone"
+                          type="tel"
+                          className="form-input"
+                          placeholder="+91 98765 43210"
+                          value={formData.phone}
+                          onChange={handleChange}
+                        />
+                      </div>
+
+                      <div className="form-group">
+                        <label htmlFor="organization" className="form-label">Business / Organization (optional)</label>
+                        <input
+                          id="organization"
+                          name="organization"
+                          type="text"
+                          className="form-input"
+                          placeholder="Company, startup, or personal"
+                          value={formData.organization}
+                          onChange={handleChange}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="form-row">
+                      <div className="form-group">
+                        <label htmlFor="budget" className="form-label">Budget range (optional)</label>
+                        <select
+                          id="budget"
+                          name="budget"
+                          className="form-select"
+                          value={formData.budget}
+                          onChange={handleChange}
+                        >
+                          {BUDGET_RANGES.map((range) => (
+                            <option key={range} value={range}>
+                              {range}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="form-group">
+                        <label htmlFor="timeline" className="form-label">Expected timeline (optional)</label>
+                        <input
+                          id="timeline"
+                          name="timeline"
+                          type="text"
+                          className="form-input"
+                          placeholder="e.g. Within 2–4 weeks"
+                          value={formData.timeline}
+                          onChange={handleChange}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="referenceUrl" className="form-label">Reference website / link (optional)</label>
+                      <input
+                        id="referenceUrl"
+                        name="referenceUrl"
+                        type="url"
+                        className="form-input"
+                        placeholder="https://..."
+                        value={formData.referenceUrl}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                      Budget options are inquiry ranges to help understand your goals—final quotes are confirmed after reviewing project scope and feasibility.
+                    </p>
+                  </div>
+                )}
 
                 <button type="submit" className="btn btn-mono btn-full" disabled={submitting}>
                   {submitting ? 'Sending inquiry...' : 'Send Inquiry'}
                 </button>
 
                 {status.message && (
-                  <p className={`form-feedback ${status.type}`} role="status" aria-live="polite">
-                    {status.message}
-                  </p>
+                  <div className={`form-feedback ${status.type}`} role="status" aria-live="polite">
+                    <p>{status.message}</p>
+                    {status.timestamp && (
+                      <p style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '4px', fontFamily: 'var(--font-mono)' }}>
+                        Reference timestamp: {new Date(status.timestamp).toLocaleString()}
+                      </p>
+                    )}
+                  </div>
                 )}
               </form>
             </div>

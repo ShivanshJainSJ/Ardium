@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
+import TransparencySection from '../components/TransparencySection';
 
 const JOURNEY_STEPS = [
   {
@@ -144,6 +145,9 @@ export default function HowItWorksPage() {
           </div>
         </div>
       </section>
+
+      {/* Credibility & Transparency */}
+      <TransparencySection />
 
       {/* Closing CTA */}
       <section className="section-editorial">

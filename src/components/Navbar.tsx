@@ -5,6 +5,7 @@ import ArdiumLogoSvg from './ArdiumLogoSvg';
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
+  { label: 'Estimator', to: '/estimator' },
   { label: 'How It Works', to: '/how-it-works' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
@@ -12,11 +13,17 @@ const NAV_ITEMS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      setScrollProgress(pct);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -63,6 +70,11 @@ export default function Navbar() {
             <span />
           </button>
         </div>
+      </div>
+
+      {/* Subtle 1.5px Scroll Progress Hairline */}
+      <div className="nav-progress-track" aria-hidden="true">
+        <div className="nav-progress-bar" style={{ width: `${scrollProgress}%` }} />
       </div>
 
       {/* Mobile Drawer (< 768px) */}
