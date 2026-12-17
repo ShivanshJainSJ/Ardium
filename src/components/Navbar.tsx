@@ -3,8 +3,9 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import ArdiumLogoSvg from './ArdiumLogoSvg';
 
 const NAV_ITEMS = [
-  { label: 'Solutions', to: '/solutions' },
-  { label: 'Products', to: '/products' },
+  { label: 'Home', to: '/' },
+  { label: 'Services', to: '/services' },
+  { label: 'How It Works', to: '/how-it-works' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -38,6 +39,7 @@ export default function Navbar() {
             <NavLink
               key={item.to}
               to={item.to}
+              end={item.to === '/'}
               className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
             >
               {item.label}
@@ -70,6 +72,7 @@ export default function Navbar() {
             <NavLink
               key={item.to}
               to={item.to}
+              end={item.to === '/'}
               className={({ isActive }) => `mobile-link${isActive ? ' active' : ''}`}
             >
               {item.label}

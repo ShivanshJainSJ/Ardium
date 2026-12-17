@@ -16,13 +16,8 @@ export default function Footer() {
     window.setTimeout(() => setToast(''), 2500);
   };
 
-  const handleReplayIntro = () => {
-    window.location.href = '/';
-  };
-
   return (
     <footer className="footer">
-      {/* Oversized Subtle Watermark Above 3-Column Footer */}
       <div className="footer-watermark-wrap" aria-hidden="true">
         <span className="footer-watermark">ardium</span>
       </div>
@@ -34,15 +29,18 @@ export default function Footer() {
             <ArdiumLogoSvg size={24} />
             <span className="nav-wordmark">ardium</span>
           </Link>
-          <p className="footer-tagline">Engineered in India.</p>
+          <p className="footer-tagline">
+            Big ideas deserve affordable solutions. Founded in India.
+          </p>
         </div>
 
         {/* Navigation Column */}
         <div>
           <span className="mono-label footer-col-title">NAVIGATION</span>
           <ul className="footer-nav-list">
-            <li><Link to="/solutions">Solutions</Link></li>
-            <li><Link to="/products">Products</Link></li>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/services">Services</Link></li>
+            <li><Link to="/how-it-works">How It Works</Link></li>
             <li><Link to="/about">About</Link></li>
             <li><Link to="/contact">Contact</Link></li>
           </ul>
@@ -78,7 +76,7 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <span>&copy; 2026 ardium. All rights reserved.</span>
-        <span className="mono-badge">SOFTWARE &amp; AI COMPANY</span>
+        <span className="mono-badge">DIGITAL SOLUTIONS &amp; SOFTWARE</span>
       </div>
 
       {toast && (

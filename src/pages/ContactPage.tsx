@@ -2,18 +2,28 @@ import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import SocialLinks from '../components/SocialLinks';
 
-const PROJECT_TYPES = [
-  'Web / Mobile App',
-  'AI & WhatsApp Automation',
-  'MVP Sprint',
-  'Product Early Access / Co-Build',
+const SERVICE_CATEGORIES = [
+  'Website Development',
+  'Mobile App Development',
+  'Custom Software',
+  'AI Solutions',
+  'Business Automation',
+  'Graphic Design',
+  'Video Production',
+  'Audio & Voice',
+  'Multiple Services',
+  'Not Sure Yet / Other',
 ];
 
-const BUDGETS = [
-  'Under ₹50k / < $1k',
-  '₹50k – ₹2L / $1k – $3k',
-  '₹2L – ₹5L+ / $3k – $8k+',
-  'Equity / Venture Partnership',
+const BUDGET_RANGES = [
+  'Under ₹2,000',
+  '₹2,000–₹5,000',
+  '₹5,000–₹10,000',
+  '₹10,000–₹25,000',
+  '₹25,000–₹50,000',
+  '₹50,000–₹1,00,000',
+  'Above ₹1,00,000',
+  'Not sure yet',
 ];
 
 export default function ContactPage() {
@@ -22,23 +32,30 @@ export default function ContactPage() {
   const presetCategory = state?.presetCategory;
 
   const [formData, setFormData] = useState({
-    name: '',
-    contact: '',
-    projectType:
-      presetCategory && PROJECT_TYPES.includes(presetCategory)
+    fullName: '',
+    email: '',
+    serviceCategory:
+      presetCategory && SERVICE_CATEGORIES.includes(presetCategory)
         ? presetCategory
-        : PROJECT_TYPES[0],
-    budget: BUDGETS[1],
-    brief: '',
+        : SERVICE_CATEGORIES[0],
+    description: '',
+    phone: '',
+    organization: '',
+    budget: 'Not sure yet',
+    timeline: '',
+    referenceUrl: '',
   });
 
-  const [status, setStatus] = useState({ type: '', message: '' });
+  const [status, setStatus] = useState<{ type: '' | 'success' | 'error'; message: string }>({
+    type: '',
+    message: '',
+  });
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState('');
 
   useEffect(() => {
-    if (presetCategory && PROJECT_TYPES.includes(presetCategory)) {
-      setFormData((prev) => ({ ...prev, projectType: presetCategory }));
+    if (presetCategory && SERVICE_CATEGORIES.includes(presetCategory)) {
+      setFormData((prev) => ({ ...prev, serviceCategory: presetCategory }));
     }
   }, [presetCategory]);
 
@@ -63,14 +80,18 @@ export default function ContactPage() {
     e.preventDefault();
     setStatus({ type: '', message: '' });
 
-    if (!formData.name.trim() || !formData.contact.trim() || !formData.brief.trim()) {
-      setStatus({ type: 'error', message: 'Please fill in all required fields.' });
+    if (!formData.fullName.trim() || !formData.email.trim() || !formData.description.trim()) {
+      setStatus({
+        type: 'error',
+        message: 'Please fill in your full name, email address, and short project description.',
+      });
       return;
     }
 
-    setSubmitting(true);
-    const ACCESS_KEY =
+    const accessKey =
       import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'ca43a16f-0533-459d-aba3-32a6c15b4278';
+
+    setSubmitting(true);
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -80,15 +101,18 @@ export default function ContactPage() {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: `New Ardium Project Inquiry: ${formData.projectType} (${formData.name})`,
-          from_name: formData.name,
-          name: formData.name,
-          contact: formData.contact,
-          ...(formData.contact.includes('@') ? { email: formData.contact } : {}),
-          project_type: formData.projectType,
-          budget: formData.budget,
-          message: formData.brief,
+          access_key: accessKey,
+          subject: `New Ardium Inquiry: ${formData.serviceCategory} (${formData.fullName})`,
+          from_name: formData.fullName,
+          name: formData.fullName,
+          email: formData.email,
+          service_category: formData.serviceCategory,
+          phone_whatsapp: formData.phone || 'Not provided',
+          organization: formData.organization || 'Not provided',
+          budget_range: formData.budget,
+          expected_timeline: formData.timeline || 'Not specified',
+          reference_url: formData.referenceUrl || 'None',
+          message: formData.description,
         }),
       });
 
@@ -97,25 +121,31 @@ export default function ContactPage() {
       if (response.ok && result.success) {
         setStatus({
           type: 'success',
-          message: `Thanks, ${formData.name}. We received your note and will reply within 24 hours.`,
+          message: `Thank you, ${formData.fullName}. Your inquiry has been sent—we will review your requirements and get back to you soon.`,
         });
         setFormData({
-          name: '',
-          contact: '',
-          projectType: PROJECT_TYPES[0],
-          budget: BUDGETS[1],
-          brief: '',
+          fullName: '',
+          email: '',
+          serviceCategory: SERVICE_CATEGORIES[0],
+          description: '',
+          phone: '',
+          organization: '',
+          budget: 'Not sure yet',
+          timeline: '',
+          referenceUrl: '',
         });
       } else {
         setStatus({
           type: 'error',
-          message: result.message || 'Unable to submit right now. Please email hello@ardium.tech directly.',
+          message:
+            result.message ||
+            'Unable to send right now. Please message us on WhatsApp or email hello@ardium.tech.',
         });
       }
     } catch {
       setStatus({
         type: 'error',
-        message: 'Network error while sending. Please chat on WhatsApp or email hello@ardium.tech.',
+        message: 'Network error while sending. Please message us on WhatsApp or email hello@ardium.tech.',
       });
     } finally {
       setSubmitting(false);
@@ -126,7 +156,7 @@ export default function ContactPage() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="mono-badge section-eyebrow">CONTACT</span>
+          <span className="mono-badge section-eyebrow">START A PROJECT</span>
           <h1 className="page-title">Let&apos;s talk about what you&apos;re building.</h1>
           <p className="page-subtitle">
             Fill out the quick form or message us directly on WhatsApp. No pushy sales calls—just an honest look at how we can help.
@@ -152,7 +182,7 @@ export default function ContactPage() {
               </div>
 
               <div className="contact-block">
-                <span className="mono-label" style={{ marginBottom: '12px' }}>INSTANT MESSAGING</span>
+                <span className="mono-label" style={{ marginBottom: '12px' }}>WHATSAPP</span>
                 <a
                   href="https://wa.me/917900921775?text=Hi%20Ardium%2C%20I%27d%20like%20to%20discuss%20a%20project."
                   target="_blank"
@@ -164,48 +194,45 @@ export default function ContactPage() {
               </div>
 
               <div className="contact-block">
-                <span className="mono-label">RESPONSE TIME</span>
-                <p style={{ fontSize: '15px', fontWeight: 500, marginTop: '6px' }}>
-                  Within 24 hours
-                </p>
-                <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginTop: '4px' }}>
-                  You&apos;ll hear back directly from Shivansh or Aagam.
+                <span className="mono-label">GOOD TO KNOW</span>
+                <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginTop: '8px', lineHeight: 1.6 }}>
+                  Not sure about the technical details or budget? That&apos;s completely fine. Just explain what you want to achieve.
                 </p>
               </div>
 
               <div className="contact-block">
-                <span className="mono-label" style={{ marginBottom: '12px' }}>FOLLOW ARDIUM</span>
+                <span className="mono-label" style={{ marginBottom: '12px' }}>CONNECT</span>
                 <SocialLinks />
               </div>
             </aside>
 
-            {/* Right Column: Web3Forms Project Intake */}
+            {/* Right Column: Lead-Generation Form */}
             <div className="contact-form-card">
               <form className="contact-form" onSubmit={handleSubmit} noValidate>
                 <div className="form-row">
                   <div className="form-group">
-                    <label htmlFor="name" className="form-label">Name *</label>
+                    <label htmlFor="fullName" className="form-label">Full name *</label>
                     <input
-                      id="name"
-                      name="name"
+                      id="fullName"
+                      name="fullName"
                       type="text"
                       className="form-input"
-                      placeholder="Your name"
-                      value={formData.name}
+                      placeholder="Your full name"
+                      value={formData.fullName}
                       onChange={handleChange}
                       required
                     />
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="contact" className="form-label">Email or WhatsApp Number *</label>
+                    <label htmlFor="email" className="form-label">Email address *</label>
                     <input
-                      id="contact"
-                      name="contact"
-                      type="text"
+                      id="email"
+                      name="email"
+                      type="email"
                       className="form-input"
-                      placeholder="you@company.com or +91..."
-                      value={formData.contact}
+                      placeholder="you@example.com"
+                      value={formData.email}
                       onChange={handleChange}
                       required
                     />
@@ -214,24 +241,24 @@ export default function ContactPage() {
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label htmlFor="projectType" className="form-label">Project Type *</label>
+                    <label htmlFor="serviceCategory" className="form-label">Service category *</label>
                     <select
-                      id="projectType"
-                      name="projectType"
+                      id="serviceCategory"
+                      name="serviceCategory"
                       className="form-select"
-                      value={formData.projectType}
+                      value={formData.serviceCategory}
                       onChange={handleChange}
                     >
-                      {PROJECT_TYPES.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
+                      {SERVICE_CATEGORIES.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
                         </option>
                       ))}
                     </select>
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="budget" className="form-label">Estimated Budget *</label>
+                    <label htmlFor="budget" className="form-label">Budget range (optional)</label>
                     <select
                       id="budget"
                       name="budget"
@@ -239,30 +266,90 @@ export default function ContactPage() {
                       value={formData.budget}
                       onChange={handleChange}
                     >
-                      {BUDGETS.map((b) => (
-                        <option key={b} value={b}>
-                          {b}
+                      {BUDGET_RANGES.map((range) => (
+                        <option key={range} value={range}>
+                          {range}
                         </option>
                       ))}
                     </select>
                   </div>
                 </div>
 
+                <div className="form-row">
+                  <div className="form-group">
+                    <label htmlFor="phone" className="form-label">Phone / WhatsApp (optional)</label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      className="form-input"
+                      placeholder="+91 98765 43210"
+                      value={formData.phone}
+                      onChange={handleChange}
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="organization" className="form-label">Business / Organization (optional)</label>
+                    <input
+                      id="organization"
+                      name="organization"
+                      type="text"
+                      className="form-input"
+                      placeholder="Company, startup, or personal"
+                      value={formData.organization}
+                      onChange={handleChange}
+                    />
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group">
+                    <label htmlFor="timeline" className="form-label">Expected timeline (optional)</label>
+                    <input
+                      id="timeline"
+                      name="timeline"
+                      type="text"
+                      className="form-input"
+                      placeholder="e.g. Within 2–4 weeks"
+                      value={formData.timeline}
+                      onChange={handleChange}
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="referenceUrl" className="form-label">Reference website / link (optional)</label>
+                    <input
+                      id="referenceUrl"
+                      name="referenceUrl"
+                      type="url"
+                      className="form-input"
+                      placeholder="https://..."
+                      value={formData.referenceUrl}
+                      onChange={handleChange}
+                    />
+                  </div>
+                </div>
+
                 <div className="form-group">
-                  <label htmlFor="brief" className="form-label">What are you looking to build? *</label>
+                  <label htmlFor="description" className="form-label">Short project description *</label>
                   <textarea
-                    id="brief"
-                    name="brief"
+                    id="description"
+                    name="description"
                     className="form-input form-textarea"
-                    placeholder="Share a quick summary of your idea, workflow, or timeline..."
-                    value={formData.brief}
+                    placeholder="Not sure about the technical details or budget? That's completely fine. Just explain what you want to achieve."
+                    value={formData.description}
                     onChange={handleChange}
                     required
                   />
                 </div>
 
+                <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                  Budget options are inquiry ranges to help understand your goals—final quotes are confirmed after reviewing project scope and feasibility.
+                </p>
+
                 <button type="submit" className="btn btn-mono btn-full" disabled={submitting}>
-                  {submitting ? 'Sending...' : 'Send Message'}
+                  {submitting ? 'Sending inquiry...' : 'Send Inquiry'}
                 </button>
 
                 {status.message && (

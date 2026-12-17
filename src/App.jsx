@@ -5,8 +5,8 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import HomePage from './pages/HomePage';
-import StudioPage from './pages/StudioPage';
-import ProductsPage from './pages/ProductsPage';
+import ServicesPage from './pages/ServicesPage';
+import HowItWorksPage from './pages/HowItWorksPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 
@@ -17,11 +17,12 @@ function AnimatedRoutes() {
     <div key={location.pathname} className="page-transition">
       <Routes location={location}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/solutions" element={<StudioPage />} />
-        <Route path="/studio" element={<Navigate to="/solutions" replace />} />
-        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/solutions" element={<Navigate to="/services" replace />} />
+        <Route path="/studio" element={<Navigate to="/services" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
