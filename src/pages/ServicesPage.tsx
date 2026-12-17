@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Reveal from '../components/Reveal';
+import ServiceGraphic from '../components/ServiceGraphic';
 import { SERVICE_CATEGORIES } from '../data/services';
 
 export default function ServicesPage() {
@@ -105,6 +106,8 @@ export default function ServicesPage() {
                       Inquire about {cat.shortTitle} &rarr;
                     </Link>
                   </div>
+
+                  <ServiceGraphic categoryId={cat.id} />
                 </div>
 
                 {/* Right Column: Offerings, Deliverables, Suitable For & FAQ */}
