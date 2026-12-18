@@ -86,18 +86,7 @@ export default function HomePage() {
             <div className="hero-sig-left">
               <div className="hero-wordmark-lockup">
                 <ArdiumLogoSvg size={64} className="hero-logo-anim" animateTrace />
-                <h1 className="hero-wordmark-xl" aria-label="Ardium">
-                  {['A', 'r', 'd', 'i', 'u', 'm'].map((char, idx) => (
-                    <span key={`${char}-${idx}`} className="hero-char-mask" aria-hidden="true">
-                      <span
-                        className="hero-char-reveal"
-                        style={{ '--char-d': `${650 + idx * 55}ms` } as React.CSSProperties}
-                      >
-                        {char}
-                      </span>
-                    </span>
-                  ))}
-                </h1>
+                <h1 className="hero-wordmark-xl hero-wordmark-sheen">Ardium</h1>
               </div>
 
               <p className="hero-sig-sub">

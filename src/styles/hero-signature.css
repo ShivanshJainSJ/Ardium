@@ -40,24 +40,40 @@
   display: inline-flex;
 }
 
-.hero-char-mask {
-  display: inline-block;
-  overflow: hidden;
-  padding-bottom: 4px;
-}
-
-.hero-char-reveal {
-  display: inline-block;
-  opacity: 0;
-  transform: translate3d(-18px, 6px, 0);
-  animation: hero-char-emerge 620ms var(--ease-editorial) var(--char-d, 0ms) forwards;
-}
-
-@keyframes hero-char-emerge {
+/* Option 8: Specular Lavender Sheen Sweep */
+@keyframes hero-sheen-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0);
+  }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
+}
+
+@keyframes hero-sheen-sweep {
+  0% { background-position: 160% 0; }
+  100% { background-position: -60% 0; }
+}
+
+.hero-wordmark-sheen {
+  background: linear-gradient(
+    110deg,
+    #5950FC 0%,
+    #5950FC 40%,
+    #C4C0FF 50%,
+    #5950FC 60%,
+    #5950FC 100%
+  );
+  background-size: 240% 100%;
+  background-position: 160% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    hero-sheen-in 560ms var(--ease-editorial) 520ms both,
+    hero-sheen-sweep 1200ms var(--ease-editorial) 840ms both;
 }
 
 .hero-logo-sweep-path {
@@ -386,11 +402,13 @@
    Reduced Motion Fallback
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
-  .hero-char-reveal,
+  .hero-wordmark-sheen,
   .hero-logo-anim {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+    background: none !important;
+    color: var(--ardium-purple) !important;
   }
 
   .hero-logo-sweep-path {

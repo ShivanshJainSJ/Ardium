@@ -323,15 +323,21 @@ img {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background-color: var(--bg-charcoal);
+  background-color: rgba(247, 245, 240, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 420ms var(--ease-editorial);
+  transition:
+    opacity 420ms var(--ease-editorial),
+    backdrop-filter 420ms var(--ease-editorial);
 }
 
 .preloader.preloader-exit {
   opacity: 0;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
   pointer-events: none;
 }
 
@@ -343,11 +349,11 @@ img {
 }
 
 .preloader-wordmark {
-  font-family: var(--font-display);
+  font-family: 'Plus Jakarta Sans', var(--font-body);
   font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--ink-light);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink-dark);
   opacity: 0;
   animation: preloader-fade-up 500ms var(--ease-editorial) 240ms forwards;
 }
@@ -376,7 +382,7 @@ img {
 .preloader-track {
   width: 112px;
   height: 2px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(20, 20, 24, 0.12);
   border-radius: 2px;
   overflow: hidden;
 }
