@@ -26,37 +26,59 @@ const TRANSPARENCY_ITEMS = [
     title: 'Third-Party Subscriptions & APIs',
     desc: 'Any external costs—such as domains, hosting, WhatsApp Business API fees, or AI API usage—are paid directly by you and clearly noted upfront.',
   },
-  {
-    title: 'Payment & Milestones',
-    desc: 'Payments are structured around clear milestones (for example, kickoff and agreed delivery stages) rather than vague open-ended billing.',
-  },
-  {
-    title: 'Scope Changes',
-    desc: 'If new features or ideas come up mid-project, we evaluate their impact on timeline and cost together before adding them.',
-  },
 ];
 
 export default function TransparencySection() {
   return (
-    <section className="section-editorial section-bordered" id="transparency">
+    <section className="section-stone" id="transparency">
       <div className="container">
         <Reveal>
-          <div className="section-header">
-            <span className="mono-badge section-eyebrow">CREDIBILITY &amp; TRANSPARENCY</span>
-            <h2 className="section-title">Clear expectations before we start.</h2>
-            <p className="section-desc">
+          <div className="section-head-split">
+            <div>
+              <span className="eyebrow-mono accent">CREDIBILITY &amp; TRANSPARENCY</span>
+              <h2 className="section-heading">
+                Clear expectations <span className="serif-italic">before</span> we start.
+              </h2>
+            </div>
+            <p className="editorial-lead">
               No hidden clauses, locked accounts, or vague promises. Here is how we handle ownership, costs, revisions, and scope.
             </p>
           </div>
         </Reveal>
 
-        <div className="hairline-grid-2">
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '20px',
+          }}
+        >
           {TRANSPARENCY_ITEMS.map((item, idx) => (
-            <Reveal key={item.title} delay={idx * 35}>
-              <div className="hairline-cell">
-                <span className="mono-label" style={{ color: '#6E72FF' }}>0{idx + 1}</span>
-                <h3 className="hairline-title" style={{ fontSize: '18.5px' }}>{item.title}</h3>
-                <p className="hairline-desc" style={{ fontSize: '14.5px' }}>{item.desc}</p>
+            <Reveal key={item.title} delay={idx * 40}>
+              <div
+                style={{
+                  padding: '24px',
+                  backgroundColor: 'var(--bg-light)',
+                  border: '1px solid var(--border-light)',
+                  borderRadius: 'var(--radius-md)',
+                  height: '100%',
+                }}
+              >
+                <span className="eyebrow-mono accent">0{idx + 1}</span>
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '19px',
+                    fontWeight: 700,
+                    marginTop: '10px',
+                    marginBottom: '8px',
+                  }}
+                >
+                  {item.title}
+                </h3>
+                <p style={{ fontSize: '14.5px', color: 'var(--ink-secondary)', lineHeight: 1.65 }}>
+                  {item.desc}
+                </p>
               </div>
             </Reveal>
           ))}

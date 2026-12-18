@@ -6,11 +6,13 @@ const LEADERSHIP = [
   {
     name: 'Shivansh Jain',
     role: 'Founder',
+    photo: '/images/shivansh-jain.jpg',
     scope: 'Product architecture, full-stack software, and AI implementation',
   },
   {
     name: 'Aagam Jain',
     role: 'Co-Founder',
+    photo: '/images/aagam-jain.jpg',
     scope: 'Operations, client strategy, and project delivery',
   },
 ];
@@ -18,117 +20,85 @@ const LEADERSHIP = [
 export default function AboutPage() {
   return (
     <>
-      {/* Editorial Hero */}
-      <section className="page-hero">
+      <section className="page-header-light">
         <div className="container">
-          <span className="mono-badge section-eyebrow">ABOUT ARDIUM</span>
-          <h1 className="page-title">
-            Making quality digital solutions accessible, practical, and straightforward.
+          <span className="eyebrow-mono accent">ABOUT ARDIUM</span>
+          <h1 className="page-title-xl">
+            Making quality digital solutions <span className="serif-italic">practical</span> and accessible.
           </h1>
-          <p className="page-subtitle" style={{ maxWidth: '640px' }}>
-            Ardium is an independent, founder-operated technology and digital solutions startup founded in India. We help individuals, students, entrepreneurs, startups, and businesses turn real-world requirements into finished digital work.
+          <p className="editorial-lead">
+            Ardium is an independent, founder-operated technology and digital solutions company founded in India. We help individuals, creators, startups, and businesses turn real-world requirements into finished digital work.
           </p>
         </div>
       </section>
 
-      {/* Why Ardium Was Started & Mission */}
-      <section className="section-editorial section-bordered">
+      <section className="section-stone">
         <div className="container">
-          <Reveal>
-            <div className="about-split">
-              <div className="about-sticky-label">
-                <span className="mono-label" style={{ color: '#6E72FF' }}>01 / OUR STORY &amp; MISSION</span>
-              </div>
-              <div className="about-narrative">
+          <div className="about-editorial-grid">
+            <Reveal>
+              <div className="about-prose">
+                <span className="eyebrow-mono accent">01 / OUR STORY &amp; APPROACH</span>
+                <h2 className="display-title" style={{ fontSize: 'clamp(26px, 3vw, 36px)', color: 'var(--ink-dark)' }}>
+                  Studio craft without agency bloat.
+                </h2>
                 <p>
                   Getting a clean website, mobile app, custom business tool, or creative campaign built often feels either overpriced by large agencies or unreliable when pieced together across disconnected freelancers.
                 </p>
                 <p>
-                  Ardium was started to bridge that gap: combining modern software engineering, AI-assisted productivity, automation, and creative production so customers can get dependable, professional work at accessible prices.
+                  Ardium was started to bridge that gap: combining modern software engineering, practical AI workflows, automation, and creative production so customers can get dependable, professional work at realistic prices.
                 </p>
                 <p>
-                  Internally, we use modern AI tools and workflows to speed up research, coding, and creative exploration—while keeping every project human-guided, reviewed, and tailored to what the client actually needs.
+                  Internally, we use modern AI tools to speed up research, engineering, and creative exploration—while keeping every project human-guided, reviewed, and tailored to what you actually need.
                 </p>
               </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+            </Reveal>
 
-      {/* Long-Term Vision */}
-      <section className="section-editorial section-bordered">
-        <div className="container">
-          <Reveal>
-            <div className="about-split">
-              <div className="about-sticky-label">
-                <span className="mono-label" style={{ color: '#6E72FF' }}>02 / LONG-TERM VISION</span>
-              </div>
-              <div className="about-narrative">
-                <p>
-                  Today, our primary focus is delivering custom client solutions—from websites and mobile applications to billing systems, automation workflows, and brand media.
-                </p>
-                <p>
-                  Over the long term, we also plan to build and launch Ardium&apos;s own standalone software products whenever we identify worthwhile problems worth solving at scale.
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Leadership */}
-      <section className="section-editorial section-bordered">
-        <div className="container">
-          <Reveal>
-            <div className="section-header">
-              <span className="mono-badge section-eyebrow">03 / LEADERSHIP</span>
-              <h2 className="section-title">Founder-operated from day one.</h2>
-            </div>
-          </Reveal>
-
-          <div className="exec-list">
-            {LEADERSHIP.map((leader, idx) => (
-              <Reveal key={leader.name} delay={idx * 70}>
-                <div className="exec-row">
-                  <div className="exec-identity">
-                    <h3 className="exec-name">{leader.name}</h3>
-                    <span className="mono-badge" style={{ color: '#6E72FF' }}>{leader.role}</span>
+            <Reveal delay={80}>
+              <div className="founders-stack">
+                <span className="eyebrow-mono accent">02 / LEADERSHIP</span>
+                {LEADERSHIP.map((leader) => (
+                  <div key={leader.name} className="founder-card">
+                    <img
+                      src={leader.photo}
+                      alt={`${leader.name}, ${leader.role} of Ardium`}
+                      className="founder-avatar"
+                      loading="lazy"
+                    />
+                    <div>
+                      <h3 className="founder-name">{leader.name}</h3>
+                      <span className="founder-role">{leader.role}</span>
+                      <p className="founder-scope">{leader.scope}</p>
+                    </div>
                   </div>
-                  <p className="exec-scope">{leader.scope}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="exec-meta-bar">
-            <span className="mono-badge">
-              Founded in India &bull; Working with clients everywhere.
-            </span>
+                ))}
+                <p className="eyebrow-mono" style={{ marginTop: '6px' }}>
+                  Founded in India &bull; Working with clients everywhere.
+                </p>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Bottom CTA */}
-      <section className="section-editorial">
-        <div className="container">
-          <Reveal>
-            <div className="closing-cta">
-              <div>
-                <h2 className="closing-cta-title">Have an idea or requirement to discuss?</h2>
-                <p className="section-desc">
-                  Tell us what you are trying to build—we&apos;ll give you an honest look at scope and next steps.
-                </p>
-              </div>
-              <div className="hero-actions" style={{ marginBottom: 0 }}>
-                <Link to="/contact" className="btn btn-mono">
-                  Start a Project &rarr;
-                </Link>
-                <Link to="/services" className="btn btn-secondary">
-                  Explore Services
-                </Link>
-              </div>
-            </div>
-          </Reveal>
+      <section className="final-cta-section">
+        <div className="container final-cta-inner">
+          <div>
+            <span className="eyebrow-mono accent">WORK WITH US</span>
+            <h2 className="final-cta-title">
+              Have something in <span className="serif-italic">mind</span>?
+            </h2>
+            <p className="editorial-lead" style={{ marginTop: '14px' }}>
+              Tell us what you are trying to build—we&apos;ll give you an honest look at scope and next steps.
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            <Link to="/contact" className="btn btn-accent">
+              Start a Project &rarr;
+            </Link>
+            <Link to="/services" className="btn btn-outline">
+              Explore Services
+            </Link>
+          </div>
         </div>
       </section>
     </>

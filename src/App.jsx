@@ -17,35 +17,35 @@ function useRouteMeta() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    let title = 'ardium — Digital Solutions, Software, AI & Creative Services';
+    let title = 'Ardium — Digital Solutions, Software, AI & Creative Services';
     let description =
       'Ardium helps individuals, startups, and businesses turn ideas into affordable websites, mobile apps, custom software, AI solutions, automation, and creative work.';
 
     if (pathname === '/services') {
-      title = 'Services — ardium';
+      title = 'Services — Ardium';
       description =
         'Explore Ardium services: Websites, Mobile Apps, Custom Software, AI Solutions, Business Automation, Graphic Design, Video Production, and Audio & Voice.';
     } else if (pathname.startsWith('/services/')) {
       const slug = pathname.replace('/services/', '');
       const match = SERVICE_CATEGORIES.find((c) => c.id === slug);
       if (match) {
-        title = `${match.title} — ardium`;
+        title = `${match.title} — Ardium`;
         description = match.summary;
       }
     } else if (pathname === '/how-it-works') {
-      title = 'How It Works — ardium';
+      title = 'How It Works — Ardium';
       description =
         'Step-by-step project journey, plain-English scoping, ownership terms, and transparent quotations at Ardium.';
     } else if (pathname === '/estimator') {
-      title = 'Project Estimator — ardium';
+      title = 'Project Estimator — Ardium';
       description =
         'Outline your service, features, complexity, and timeline to prepare a preliminary project scope for consultation.';
     } else if (pathname === '/about') {
-      title = 'About — ardium';
+      title = 'About — Ardium';
       description =
         'Ardium is an independent, founder-operated technology and digital solutions startup founded in India.';
     } else if (pathname === '/contact') {
-      title = 'Start a Project — ardium';
+      title = 'Start a Project — Ardium';
       description =
         'Tell us what you want to build or automate. Submit a short inquiry or chat directly on WhatsApp.';
     }
@@ -86,10 +86,6 @@ export default function App() {
       </a>
       <Preloader />
       <ScrollToTop />
-      <div className="ambient-bg" aria-hidden="true">
-        <div className="ambient-glow" />
-        <div className="ambient-grid" />
-      </div>
 
       <Navbar />
 

@@ -215,32 +215,31 @@ export default function EstimatorPage() {
 
   return (
     <>
-      <section className="page-hero">
+      <section className="page-header-light">
         <div className="container">
-          <span className="mono-badge section-eyebrow">INTERACTIVE PROJECT ESTIMATOR</span>
-          <h1 className="page-title">Plan your scope in two minutes.</h1>
-          <p className="page-subtitle">
+          <span className="eyebrow-mono accent">INTERACTIVE PROJECT ESTIMATOR</span>
+          <h1 className="page-title-xl">
+            Plan your <span className="serif-italic">scope</span> in two minutes.
+          </h1>
+          <p className="editorial-lead">
             Select what you want to build, add optional features, and see a structured milestone plan you can send straight to us for a quote.
           </p>
         </div>
       </section>
 
-      <section className="section-editorial">
+      <section className="section-light">
         <div className="container">
-          <div className="estimator-layout">
+          <div className="estimator-grid">
             {/* Left: Interactive Controls */}
-            <div className="estimator-controls">
-              {/* 1. Primary Service */}
-              <div className="estimator-block">
-                <span className="mono-label" style={{ color: '#6E72FF', marginBottom: '12px' }}>
-                  01 // PRIMARY SERVICE
-                </span>
+            <div className="estimator-panel" style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+              <div>
+                <span className="eyebrow-mono accent">01 // PRIMARY SERVICE</span>
                 <div className="chip-grid">
                   {SERVICE_OPTIONS.map((opt) => (
                     <button
                       key={opt}
                       type="button"
-                      className={`choice-chip${service === opt ? ' active' : ''}`}
+                      className={`choice-chip${service === opt ? ' selected' : ''}`}
                       onClick={() => handleServiceChange(opt)}
                     >
                       {opt}
@@ -249,9 +248,8 @@ export default function EstimatorPage() {
                 </div>
               </div>
 
-              {/* 2. Main Requirement */}
-              <div className="estimator-block">
-                <label htmlFor="est-goal" className="mono-label" style={{ color: '#6E72FF', marginBottom: '10px' }}>
+              <div className="form-field" style={{ marginBottom: 0 }}>
+                <label htmlFor="est-goal" className="eyebrow-mono accent" style={{ marginBottom: '6px' }}>
                   02 // WHAT ARE YOU TRYING TO ACHIEVE?
                 </label>
                 <input
@@ -264,11 +262,8 @@ export default function EstimatorPage() {
                 />
               </div>
 
-              {/* 3. Desired Features */}
-              <div className="estimator-block">
-                <span className="mono-label" style={{ color: '#6E72FF', marginBottom: '12px' }}>
-                  03 // DESIRED FEATURES (OPTIONAL)
-                </span>
+              <div>
+                <span className="eyebrow-mono accent">03 // DESIRED FEATURES (OPTIONAL)</span>
                 <div className="chip-grid">
                   {availableFeatures.map((feat) => {
                     const active = features.includes(feat);
@@ -276,7 +271,7 @@ export default function EstimatorPage() {
                       <button
                         key={feat}
                         type="button"
-                        className={`choice-chip${active ? ' active' : ''}`}
+                        className={`choice-chip${active ? ' selected' : ''}`}
                         onClick={() => toggleFeature(feat)}
                       >
                         {active ? '✓ ' : '+ '}
@@ -287,11 +282,8 @@ export default function EstimatorPage() {
                 </div>
               </div>
 
-              {/* 4. Add-On Services */}
-              <div className="estimator-block">
-                <span className="mono-label" style={{ color: '#6E72FF', marginBottom: '12px' }}>
-                  04 // OPTIONAL ADD-ONS (BUNDLE SERVICES)
-                </span>
+              <div>
+                <span className="eyebrow-mono accent">04 // OPTIONAL ADD-ONS (BUNDLE SERVICES)</span>
                 <div className="chip-grid">
                   {ADDON_OPTIONS.map((addon) => {
                     const active = addons.includes(addon);
@@ -299,7 +291,7 @@ export default function EstimatorPage() {
                       <button
                         key={addon}
                         type="button"
-                        className={`choice-chip${active ? ' active' : ''}`}
+                        className={`choice-chip${active ? ' selected' : ''}`}
                         onClick={() => toggleAddon(addon)}
                       >
                         {active ? '✓ ' : '+ '}
@@ -310,29 +302,37 @@ export default function EstimatorPage() {
                 </div>
               </div>
 
-              {/* 5. Complexity */}
-              <div className="estimator-block">
-                <span className="mono-label" style={{ color: '#6E72FF', marginBottom: '12px' }}>
-                  05 // PROJECT COMPLEXITY
-                </span>
-                <div className="complexity-grid">
-                  {COMPLEXITY_LEVELS.map((lvl) => (
-                    <button
-                      key={lvl.id}
-                      type="button"
-                      className={`complexity-card${complexity === lvl.id ? ' active' : ''}`}
-                      onClick={() => setComplexity(lvl.id)}
-                    >
-                      <strong>{lvl.label}</strong>
-                      <span>{lvl.desc}</span>
-                    </button>
-                  ))}
+              <div>
+                <span className="eyebrow-mono accent">05 // PROJECT COMPLEXITY</span>
+                <div style={{ display: 'grid', gap: '10px', marginTop: '10px' }}>
+                  {COMPLEXITY_LEVELS.map((lvl) => {
+                    const active = complexity === lvl.id;
+                    return (
+                      <button
+                        key={lvl.id}
+                        type="button"
+                        onClick={() => setComplexity(lvl.id)}
+                        style={{
+                          textAlign: 'left',
+                          padding: '14px 16px',
+                          borderRadius: 'var(--radius-sm)',
+                          border: active ? '1.5px solid var(--ardium-purple)' : '1px solid var(--border-light-strong)',
+                          backgroundColor: active ? 'var(--ardium-lavender-soft)' : 'var(--bg-light)',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <strong style={{ display: 'block', fontSize: '14.5px', fontFamily: 'var(--font-display)' }}>
+                          {lvl.label}
+                        </strong>
+                        <span style={{ fontSize: '13px', color: 'var(--ink-secondary)' }}>{lvl.desc}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* 6. Budget & Timeline */}
-              <div className="form-row">
-                <div className="form-group">
+              <div className="form-grid-2">
+                <div className="form-field" style={{ marginBottom: 0 }}>
                   <label htmlFor="est-budget" className="form-label">Approximate budget</label>
                   <select
                     id="est-budget"
@@ -346,7 +346,7 @@ export default function EstimatorPage() {
                   </select>
                 </div>
 
-                <div className="form-group">
+                <div className="form-field" style={{ marginBottom: 0 }}>
                   <label htmlFor="est-timeline" className="form-label">Preferred timeline</label>
                   <select
                     id="est-timeline"
@@ -363,53 +363,69 @@ export default function EstimatorPage() {
             </div>
 
             {/* Right: Live Scope & Milestone Summary */}
-            <aside className="estimator-summary-card">
+            <aside className="estimator-summary-sticky">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                <span className="mono-badge" style={{ color: '#6E72FF' }}>
+                <span className="eyebrow-mono" style={{ color: 'var(--ardium-lavender)' }}>
                   PRELIMINARY SCOPE
                 </span>
-                <button type="button" className="copy-btn" onClick={handleCopySummary}>
+                <button
+                  type="button"
+                  onClick={handleCopySummary}
+                  style={{
+                    border: '1px solid var(--border-dark-strong)',
+                    background: 'transparent',
+                    color: 'var(--ink-light)',
+                    padding: '4px 10px',
+                    borderRadius: 'var(--radius-pill)',
+                    fontSize: '11.5px',
+                    fontFamily: 'var(--font-mono)',
+                    cursor: 'pointer',
+                  }}
+                >
                   Copy
                 </button>
               </div>
 
-              <h2 className="hairline-title" style={{ marginTop: '10px', marginBottom: '12px' }}>
+              <h2 className="display-title" style={{ fontSize: '24px', marginTop: '12px', marginBottom: '18px' }}>
                 {service}
               </h2>
 
-              {/* Effort Meter */}
-              <div className="effort-meter-box">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <span className="mono-label">EFFORT LEVEL</span>
-                  <span className="mono-badge" style={{ color: '#FAFAFA' }}>{effort.level}</span>
+              <div style={{ padding: '14px', borderRadius: 'var(--radius-sm)', backgroundColor: 'var(--bg-charcoal-elevated)', border: '1px solid var(--border-dark)', marginBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                  <span className="eyebrow-mono" style={{ color: 'var(--ink-light-muted)' }}>EFFORT LEVEL</span>
+                  <span className="eyebrow-mono" style={{ color: 'var(--ink-light)' }}>{effort.level}</span>
                 </div>
-                <div className="effort-bars" aria-hidden="true">
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px' }} aria-hidden="true">
                   {[1, 2, 3, 4].map((seg) => (
                     <span
                       key={seg}
-                      className={`effort-seg${seg <= effort.segments ? ' filled' : ''}`}
+                      style={{
+                        height: '5px',
+                        borderRadius: '3px',
+                        backgroundColor: seg <= effort.segments ? 'var(--ardium-lavender)' : 'rgba(255,255,255,0.12)',
+                      }}
                     />
                   ))}
                 </div>
               </div>
 
-              <dl className="summary-dl">
+              <dl style={{ display: 'grid', gap: '14px', marginBottom: '20px' }}>
                 <div>
-                  <dt className="mono-label">SUGGESTED FORMAT</dt>
-                  <dd>{effort.format}</dd>
+                  <dt className="eyebrow-mono" style={{ color: 'var(--ink-light-muted)' }}>SUGGESTED FORMAT</dt>
+                  <dd style={{ fontSize: '14.5px', marginTop: '3px' }}>{effort.format}</dd>
                 </div>
                 <div>
-                  <dt className="mono-label">BUDGET RANGE</dt>
-                  <dd>{budget}</dd>
+                  <dt className="eyebrow-mono" style={{ color: 'var(--ink-light-muted)' }}>BUDGET RANGE</dt>
+                  <dd style={{ fontSize: '14.5px', marginTop: '3px' }}>{budget}</dd>
                 </div>
                 <div>
-                  <dt className="mono-label">TIMELINE</dt>
-                  <dd>{timeline}</dd>
+                  <dt className="eyebrow-mono" style={{ color: 'var(--ink-light-muted)' }}>TIMELINE</dt>
+                  <dd style={{ fontSize: '14.5px', marginTop: '3px' }}>{timeline}</dd>
                 </div>
                 <div>
-                  <dt className="mono-label">SUGGESTED MILESTONES</dt>
-                  <dd>
-                    <ol className="milestone-mini-list">
+                  <dt className="eyebrow-mono" style={{ color: 'var(--ink-light-muted)' }}>SUGGESTED MILESTONES</dt>
+                  <dd style={{ marginTop: '6px' }}>
+                    <ol style={{ display: 'grid', gap: '6px', paddingLeft: '18px', listStyle: 'decimal', fontSize: '13.5px', color: 'var(--ink-light-secondary)' }}>
                       {effort.milestones.map((m) => (
                         <li key={m}>{m}</li>
                       ))}
@@ -418,8 +434,8 @@ export default function EstimatorPage() {
                 </div>
               </dl>
 
-              <p className="estimator-disclaimer">
-                Note: This summary is preliminary—not a fixed quote or guaranteed delivery date. Final pricing and timeline depend on a feasibility review of your exact requirements.
+              <p style={{ fontSize: '12px', color: 'var(--ink-light-muted)', lineHeight: 1.55, marginBottom: '18px' }}>
+                Note: This summary is preliminary—not a fixed quote or guaranteed delivery date. Final pricing and timeline depend on a feasibility review.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -431,15 +447,16 @@ export default function EstimatorPage() {
                     presetBudget: budget,
                     presetTimeline: timeline,
                   }}
-                  className="btn btn-mono btn-full"
+                  className="btn btn-accent btn-full"
                 >
-                  Request Consultation With This Scope &rarr;
+                  Request Consultation &rarr;
                 </Link>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-full whatsapp-btn"
+                  className="btn btn-outline btn-full"
+                  style={{ borderColor: 'var(--border-dark-strong)', color: 'var(--ink-light)' }}
                 >
                   Send Scope on WhatsApp
                 </a>

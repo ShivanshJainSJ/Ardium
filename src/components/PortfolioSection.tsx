@@ -5,62 +5,89 @@ import { PORTFOLIO_PROJECTS } from '../data/portfolio';
 
 export default function PortfolioSection() {
   return (
-    <section className="section-editorial section-bordered" id="work">
+    <section className="section-navy" id="work">
       <div className="container">
         <Reveal>
-          <div className="section-header">
-            <span className="mono-badge section-eyebrow">WORK SHOWCASE</span>
-            <h2 className="section-title">Selected work &amp; live builds.</h2>
-            <p className="section-desc">
-              We only showcase genuine builds we are permitted to share publicly—never fabricated case studies or inflated numbers.
+          <div className="section-head-split">
+            <div>
+              <span className="eyebrow-mono accent">SELECTED WORK</span>
+              <h2 className="section-heading">
+                Real builds, <span className="serif-italic">honestly</span> presented.
+              </h2>
+            </div>
+            <p className="editorial-lead">
+              We only publish projects we have built and are permitted to share. No fabricated case studies, inflated metrics, or stock mockups.
             </p>
           </div>
         </Reveal>
 
-        <div className="portfolio-grid">
-          {PORTFOLIO_PROJECTS.map((project, idx) => (
-            <Reveal key={project.id} delay={idx * 60}>
-              <article className="portfolio-card">
-                <div className="portfolio-preview-box" aria-hidden="true">
-                  <div className="preview-bar-dots">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <div className="portfolio-preview-inner">
-                    <span className="mono-badge" style={{ color: '#6E72FF' }}>
-                      {project.category}
-                    </span>
-                    <div className="portfolio-preview-title">{project.name}</div>
-                  </div>
+        {PORTFOLIO_PROJECTS.map((project, idx) => (
+          <Reveal key={project.id} delay={idx * 70}>
+            <article className="work-feature-grid">
+              {/* Visual / Screenshot Frame */}
+              <div className="work-preview-frame">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span className="eyebrow-mono">{project.category}</span>
+                  <span className="eyebrow-mono" style={{ color: 'var(--ardium-lavender)' }}>
+                    {project.year}
+                  </span>
                 </div>
 
-                <div className="portfolio-body">
-                  <div className="portfolio-meta-row">
-                    <span className="mono-label">{project.category}</span>
-                    {project.note && <span className="mono-badge">{project.note}</span>}
+                <div className="work-placeholder-canvas">
+                  <div>
+                    <span className="eyebrow-mono" style={{ color: 'var(--ardium-lavender)' }}>
+                      LIVE PLATFORM
+                    </span>
+                    <h3
+                      className="display-title"
+                      style={{ fontSize: 'clamp(26px, 3vw, 36px)', marginTop: '12px' }}
+                    >
+                      {project.name}
+                    </h3>
                   </div>
 
-                  <h3 className="hairline-title" style={{ marginTop: '8px' }}>
-                    {project.name}
-                  </h3>
+                  <p style={{ fontSize: '13.5px', color: 'var(--ink-light-secondary)', maxWidth: '38ch' }}>
+                    {project.hasScreenshot
+                      ? 'Verified production screenshot.'
+                      : 'Production build live at ardium.tech. Verified project screenshots will be added here as client permissions and visual assets are finalized.'}
+                  </p>
+                </div>
+              </div>
 
-                  <div className="portfolio-qa">
+              {/* Project Details */}
+              <div className="work-details-panel">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                    <h3 className="display-title" style={{ fontSize: 'clamp(24px, 2.6vw, 32px)' }}>
+                      {project.name}
+                    </h3>
+                    {project.note && (
+                      <span className="eyebrow-mono accent">{project.note}</span>
+                    )}
+                  </div>
+
+                  <p style={{ marginTop: '14px', fontSize: '16px', color: 'var(--ink-light-secondary)' }}>
+                    {project.whatItDoes}
+                  </p>
+
+                  <div className="work-qa-block">
                     <div>
-                      <span className="mono-label">PROBLEM</span>
-                      <p className="hairline-desc" style={{ fontSize: '14px', marginTop: '4px' }}>
+                      <span className="eyebrow-mono">PROBLEM BEING SOLVED</span>
+                      <p style={{ marginTop: '6px', fontSize: '14.5px', color: 'var(--ink-light-secondary)' }}>
                         {project.problem}
                       </p>
                     </div>
                     <div>
-                      <span className="mono-label">SOLUTION DELIVERED</span>
-                      <p className="hairline-desc" style={{ fontSize: '14px', marginTop: '4px' }}>
+                      <span className="eyebrow-mono">SOLUTION DEVELOPED</span>
+                      <p style={{ marginTop: '6px', fontSize: '14.5px', color: 'var(--ink-light-secondary)' }}>
                         {project.solution}
                       </p>
                     </div>
                   </div>
+                </div>
 
-                  <div className="portfolio-tech-list" aria-label="Technologies used">
+                <div>
+                  <div className="tech-chip-row" aria-label="Technologies used">
                     {project.technologies.map((tech) => (
                       <span key={tech} className="tech-chip">
                         {tech}
@@ -79,33 +106,29 @@ export default function PortfolioSection() {
                     </a>
                   )}
                 </div>
-              </article>
-            </Reveal>
-          ))}
-
-          {/* Honest invitation card */}
-          <Reveal delay={100}>
-            <div className="portfolio-card portfolio-invite-card">
-              <div>
-                <span className="mono-label" style={{ color: '#6E72FF' }}>YOUR PROJECT NEXT</span>
-                <h3 className="hairline-title" style={{ marginTop: '12px' }}>
-                  Need a website, app, automation, or creative launch?
-                </h3>
-                <p className="hairline-desc" style={{ fontSize: '14.5px' }}>
-                  Client case studies are published only with explicit permission. If you want to see relevant examples for your industry, message us and we will walk you through what we can build.
-                </p>
               </div>
-              <div className="hero-actions" style={{ marginTop: '24px' }}>
-                <Link to="/contact" className="btn btn-mono">
-                  Start a Project &rarr;
-                </Link>
-                <Link to="/estimator" className="btn btn-secondary">
-                  Try Project Estimator
-                </Link>
-              </div>
-            </div>
+            </article>
           </Reveal>
-        </div>
+        ))}
+
+        <Reveal delay={120}>
+          <div className="work-honest-note">
+            <div>
+              <span className="eyebrow-mono accent">CLIENT PRIVACY FIRST</span>
+              <p style={{ marginTop: '6px', fontSize: '15px', color: 'var(--ink-light-secondary)', maxWidth: '58ch' }}>
+                Client projects are published only with explicit written permission. Want to see relevant examples for your industry? Message us and we&apos;ll walk you through what we can build for you.
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+              <Link to="/contact" className="btn btn-primary">
+                Start a Project &rarr;
+              </Link>
+              <Link to="/estimator" className="btn btn-outline">
+                Project Estimator
+              </Link>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

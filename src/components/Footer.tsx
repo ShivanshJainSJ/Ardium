@@ -10,7 +10,7 @@ export default function Footer() {
     try {
       await navigator.clipboard.writeText('hello@ardium.tech');
     } catch {
-      // fallback silently
+      // ignore clipboard errors
     }
     setToast('Copied hello@ardium.tech');
     window.setTimeout(() => setToast(''), 2500);
@@ -18,28 +18,25 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-      <div className="footer-watermark-wrap" aria-hidden="true">
-        <span className="footer-watermark">ardium</span>
-      </div>
-
       <div className="container footer-grid">
-        {/* Brand Column */}
         <div>
-          <Link to="/" className="nav-brand" aria-label="ardium home">
+          <Link to="/" className="nav-brand" aria-label="Ardium home">
             <ArdiumLogoSvg size={24} />
-            <span className="nav-wordmark">ardium</span>
+            <span className="nav-wordmark">Ardium</span>
           </Link>
           <p className="footer-tagline">
-            Big ideas deserve affordable solutions. Founded in India.
+            Your Ideas. Our Expertise. Real Solutions. An independent digital solutions studio founded in India.
           </p>
         </div>
 
-        {/* Navigation Column */}
         <div>
-          <span className="mono-label footer-col-title">NAVIGATION</span>
+          <span className="eyebrow-mono footer-col-title" style={{ color: 'var(--ink-light-muted)' }}>
+            NAVIGATION
+          </span>
           <ul className="footer-nav-list">
             <li><Link to="/">Home</Link></li>
             <li><Link to="/services">Services</Link></li>
+            <li><Link to="/#work">Our Work</Link></li>
             <li><Link to="/how-it-works">How It Works</Link></li>
             <li><Link to="/estimator">Project Estimator</Link></li>
             <li><Link to="/about">About</Link></li>
@@ -47,9 +44,10 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Direct Contact Column */}
         <div>
-          <span className="mono-label footer-col-title">DIRECT CONTACT</span>
+          <span className="eyebrow-mono footer-col-title" style={{ color: 'var(--ink-light-muted)' }}>
+            DIRECT CONTACT
+          </span>
           <ul className="footer-nav-list">
             <li>
               <button
@@ -76,8 +74,10 @@ export default function Footer() {
       </div>
 
       <div className="container footer-bottom">
-        <span>&copy; 2026 ardium. All rights reserved.</span>
-        <span className="mono-badge">DIGITAL SOLUTIONS &amp; SOFTWARE</span>
+        <span>&copy; 2026 Ardium. All rights reserved.</span>
+        <span className="eyebrow-mono" style={{ color: 'var(--ink-light-muted)' }}>
+          DIGITAL SOLUTIONS STUDIO
+        </span>
       </div>
 
       {toast && (

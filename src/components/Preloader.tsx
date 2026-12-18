@@ -14,8 +14,17 @@ export default function Preloader() {
     if (!visible) return;
     hasPlayedInitialLoad = true;
 
-    const exitTimer = window.setTimeout(() => setExiting(true), 1850);
-    const doneTimer = window.setTimeout(() => setVisible(false), 2250);
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      setVisible(false);
+      return;
+    }
+
+    const exitTimer = window.setTimeout(() => setExiting(true), 1350);
+    const doneTimer = window.setTimeout(() => setVisible(false), 1750);
 
     return () => {
       window.clearTimeout(exitTimer);
@@ -29,9 +38,8 @@ export default function Preloader() {
     <div
       className={`preloader${exiting ? ' preloader-exit' : ''}`}
       role="status"
-      aria-label="Loading ardium"
+      aria-label="Loading Ardium"
     >
-      <div className="preloader-glow" />
       <div className="preloader-lockup">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -68,7 +76,7 @@ export default function Preloader() {
         </svg>
 
         <div className="preloader-wordmark-mask">
-          <span className="preloader-wordmark">ardium</span>
+          <span className="preloader-wordmark">Ardium</span>
         </div>
         <div className="preloader-track">
           <div className="preloader-bar" />

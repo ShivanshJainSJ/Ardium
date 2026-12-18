@@ -5,8 +5,7 @@ import ArdiumLogoSvg from './ArdiumLogoSvg';
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
-  { label: 'Estimator', to: '/estimator' },
-  { label: 'How It Works', to: '/how-it-works' },
+  { label: 'Our Work', to: '/#work' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -36,27 +35,44 @@ export default function Navbar() {
   return (
     <header className={`navbar${scrolled ? ' scrolled' : ''}`}>
       <div className="container nav-inner">
-        <Link to="/" className="nav-brand" aria-label="ardium home">
-          <ArdiumLogoSvg size={26} className="nav-brand-svg" />
-          <span className="nav-wordmark">ardium</span>
+        <Link to="/" className="nav-brand" aria-label="Ardium home">
+          <ArdiumLogoSvg size={26} />
+          <span className="nav-wordmark">Ardium</span>
         </Link>
 
         <nav className="nav-links" aria-label="Primary navigation">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-            >
-              {item.label}
-              <span className="nav-active-bar" aria-hidden="true" />
-            </NavLink>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            if (item.to === '/#work') {
+              const isWorkActive = location.pathname === '/' && location.hash === '#work';
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`nav-link${isWorkActive ? ' active' : ''}`}
+                >
+                  {item.label}
+                  <span className="nav-active-bar" aria-hidden="true" />
+                </Link>
+              );
+            }
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `nav-link${isActive && location.hash !== '#work' ? ' active' : ''}`
+                }
+              >
+                {item.label}
+                <span className="nav-active-bar" aria-hidden="true" />
+              </NavLink>
+            );
+          })}
         </nav>
 
         <div className="nav-actions">
-          <Link to="/contact" className="btn btn-sm btn-pill-white nav-cta-btn">
+          <Link to="/contact" className="btn btn-sm btn-primary nav-cta-btn">
             Start a Project
           </Link>
           <button
@@ -72,26 +88,30 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Subtle 1.5px Scroll Progress Hairline */}
       <div className="nav-progress-track" aria-hidden="true">
         <div className="nav-progress-bar" style={{ width: `${scrollProgress}%` }} />
       </div>
 
-      {/* Mobile Drawer (< 768px) */}
       <div className={`mobile-drawer${mobileOpen ? ' open' : ''}`} aria-hidden={!mobileOpen}>
         <div className="mobile-drawer-inner">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) => `mobile-link${isActive ? ' active' : ''}`}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-          <Link to="/contact" className="btn btn-mono btn-full mobile-cta">
-            Start a Project
+          {NAV_ITEMS.map((item) =>
+            item.to === '/#work' ? (
+              <Link key={item.to} to={item.to} className="mobile-link">
+                {item.label}
+              </Link>
+            ) : (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) => `mobile-link${isActive ? ' active' : ''}`}
+              >
+                {item.label}
+              </NavLink>
+            )
+          )}
+          <Link to="/contact" className="btn btn-accent btn-full" style={{ marginTop: '8px' }}>
+            Start a Project &rarr;
           </Link>
         </div>
       </div>

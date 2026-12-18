@@ -19,171 +19,138 @@ export default function ServicesPage() {
     }
   }, [serviceId]);
 
-  useEffect(() => {
-    const sections = SERVICE_CATEGORIES.map((c) => document.getElementById(c.id)).filter(
-      Boolean
-    ) as HTMLElement[];
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-140px 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <>
-      <section className="page-hero" style={{ borderBottom: 'none', paddingBottom: '40px' }}>
+      <section className="page-header-light">
         <div className="container">
-          <span className="mono-badge section-eyebrow">ARDIUM SERVICES // COMPLETE CATALOGUE</span>
-          <h1 className="page-title">
-            Everything you need to build, automate, and present your idea.
+          <span className="eyebrow-mono accent">CAPABILITIES &amp; SERVICES</span>
+          <h1 className="page-title-xl">
+            Everything you need to <span className="serif-italic">build</span>, automate, and present.
           </h1>
-          <p className="page-subtitle">
-            Explore our eight service categories below. Final scope, timeline, and pricing depend on your specific requirements and selected package.
+          <p className="editorial-lead">
+            Explore our eight client service disciplines below. Final scope, timeline, and pricing depend on your specific requirements.
           </p>
-        </div>
-      </section>
 
-      {/* Sticky Category Bar */}
-      <div className="service-sticky-bar">
-        <div className="container">
-          <nav className="service-jump-nav" aria-label="Service categories">
+          <nav className="services-filter-bar" aria-label="Jump to service category" style={{ marginTop: '32px', marginBottom: 0 }}>
             {SERVICE_CATEGORIES.map((cat) => (
               <Link
                 key={cat.id}
                 to={`/services/${cat.id}`}
-                className={`service-jump-pill${activeSection === cat.id ? ' active' : ''}`}
+                className={`filter-pill${activeSection === cat.id ? ' active' : ''}`}
+                onClick={() => setActiveSection(cat.id)}
               >
-                <span className="mono-label" style={{ display: 'inline', color: '#6E72FF', marginRight: '6px' }}>
-                  {cat.num}
-                </span>
-                {cat.shortTitle}
+                {cat.num} &middot; {cat.shortTitle}
               </Link>
             ))}
           </nav>
         </div>
-      </div>
+      </section>
 
-      {/* Detailed Service Categories */}
-      {SERVICE_CATEGORIES.map((cat) => (
-        <section
-          key={cat.id}
-          id={cat.id}
-          className={`section-editorial section-bordered${activeSection === cat.id ? ' service-section-focused' : ''}`}
-        >
-          <div className="container">
-            <Reveal>
-              <div className="service-detail-layout">
-                {/* Left Column: Overview + CTA */}
-                <div className="service-detail-intro">
-                  <span className="mono-badge section-eyebrow">
-                    {cat.num} // {cat.shortTitle.toUpperCase()}
-                  </span>
-                  <h2 className="section-title">{cat.title}</h2>
-                  <p className="hairline-desc" style={{ marginBottom: '20px' }}>
-                    {cat.description}
-                  </p>
-                  <p className="service-scope-note">
-                    Note: Final deliverables and timeline depend on your selected scope and feasibility review.
-                  </p>
-                  <div className="hero-actions" style={{ marginTop: '24px' }}>
-                    <Link
-                      to={`/contact?service=${encodeURIComponent(cat.contactCategory)}`}
-                      state={{ presetCategory: cat.contactCategory }}
-                      className="btn btn-mono"
+      <section className="section-light" style={{ paddingTop: '0', paddingBottom: '0' }}>
+        {SERVICE_CATEGORIES.map((cat, idx) => (
+          <div
+            key={cat.id}
+            id={cat.id}
+            style={{
+              backgroundColor: idx % 2 === 0 ? 'var(--bg-light)' : 'var(--bg-stone)',
+              padding: 'clamp(48px, 6vw, 76px) 0',
+              borderTop: '1px solid var(--border-light)',
+            }}
+          >
+            <div className="container">
+              <Reveal>
+                <article className="service-detail-block" style={{ borderTop: 'none', padding: 0 }}>
+                  <div>
+                    <span className="eyebrow-mono accent">
+                      {cat.num} // {cat.shortTitle}
+                    </span>
+                    <h2
+                      className="display-title"
+                      style={{ fontSize: 'clamp(26px, 3vw, 36px)', marginTop: '10px', marginBottom: '14px' }}
                     >
-                      Inquire about {cat.shortTitle} &rarr;
-                    </Link>
-                  </div>
+                      {cat.title}
+                    </h2>
+                    <p style={{ fontSize: '16px', color: 'var(--ink-secondary)', lineHeight: 1.68, marginBottom: '20px' }}>
+                      {cat.description}
+                    </p>
 
-                  <ServiceGraphic categoryId={cat.id} />
-                </div>
-
-                {/* Right Column: Offerings, Deliverables, Suitable For & FAQ */}
-                <div className="service-detail-specs">
-                  <div className="spec-block">
-                    <span className="mono-label" style={{ color: '#6E72FF', marginBottom: '10px' }}>
-                      WHAT WE CAN BUILD
-                    </span>
-                    <ul className="engagement-list">
-                      {cat.offerings.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="spec-two-col">
-                    <div className="spec-block">
-                      <span className="mono-label" style={{ marginBottom: '10px' }}>
-                        POSSIBLE DELIVERABLES
-                      </span>
-                      <ul className="engagement-list">
-                        {cat.deliverables.map((d) => (
-                          <li key={d}>{d}</li>
+                    <div style={{ marginBottom: '22px' }}>
+                      <span className="eyebrow-mono">WHAT WE CAN BUILD</span>
+                      <ul className="spotlight-list" style={{ marginTop: '10px' }}>
+                        {cat.offerings.map((item) => (
+                          <li key={item} style={{ color: 'var(--ink-secondary)', fontSize: '14.5px' }}>
+                            {item}
+                          </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="spec-block">
-                      <span className="mono-label" style={{ marginBottom: '10px' }}>
-                        WHO IT IS FOR
-                      </span>
-                      <ul className="engagement-list">
-                        {cat.suitableFor.map((s) => (
-                          <li key={s}>{s}</li>
+                    <div style={{ marginBottom: '24px' }}>
+                      <span className="eyebrow-mono">TYPICAL DELIVERABLES</span>
+                      <ul className="spotlight-list" style={{ marginTop: '10px' }}>
+                        {cat.deliverables.map((item) => (
+                          <li key={item} style={{ color: 'var(--ink-secondary)', fontSize: '14.5px' }}>
+                            {item}
+                          </li>
                         ))}
                       </ul>
                     </div>
+
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+                      <Link
+                        to={`/contact?service=${encodeURIComponent(cat.contactCategory)}`}
+                        state={{ presetCategory: cat.contactCategory }}
+                        className="btn btn-primary"
+                      >
+                        Inquire about {cat.shortTitle} &rarr;
+                      </Link>
+                      <Link to="/estimator" className="btn btn-outline">
+                        Estimate Scope
+                      </Link>
+                    </div>
                   </div>
 
-                  <div className="service-faq-box">
-                    <span className="mono-label" style={{ color: '#6E72FF', marginBottom: '6px' }}>
-                      COMMON QUESTION
-                    </span>
-                    <strong className="service-faq-q">{cat.faq.q}</strong>
-                    <p className="service-faq-a">{cat.faq.a}</p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      ))}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                    <ServiceGraphic categoryId={cat.id} />
 
-      {/* Closing Guidance CTA */}
-      <section className="section-editorial">
-        <div className="container">
-          <Reveal>
-            <div className="closing-cta">
-              <div>
-                <h2 className="closing-cta-title">
-                  Not sure which service you need? Tell us your idea.
-                </h2>
-                <p className="section-desc">
-                  Describe your goal in simple words—or use our quick Project Estimator to outline your requirements.
-                </p>
-              </div>
-              <div className="hero-actions" style={{ marginBottom: 0 }}>
-                <Link to="/contact" className="btn btn-mono">
-                  Start a Project &rarr;
-                </Link>
-                <Link to="/estimator" className="btn btn-secondary">
-                  Try Project Estimator
-                </Link>
-              </div>
+                    <div
+                      style={{
+                        padding: '20px',
+                        borderRadius: 'var(--radius-md)',
+                        backgroundColor: idx % 2 === 0 ? 'var(--bg-stone)' : 'var(--bg-light)',
+                        border: '1px solid var(--border-light)',
+                      }}
+                    >
+                      <span className="eyebrow-mono accent">COMMON QUESTION</span>
+                      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '17px', fontWeight: 700, marginTop: '8px' }}>
+                        {cat.faq.q}
+                      </h3>
+                      <p style={{ fontSize: '14px', color: 'var(--ink-secondary)', marginTop: '6px' }}>
+                        {cat.faq.a}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
             </div>
-          </Reveal>
+          </div>
+        ))}
+      </section>
+
+      <section className="final-cta-section">
+        <div className="container final-cta-inner">
+          <div>
+            <span className="eyebrow-mono accent">NOT SURE WHERE TO START?</span>
+            <h2 className="final-cta-title">
+              Tell us what you&apos;re <span className="serif-italic">imagining</span>.
+            </h2>
+            <p className="editorial-lead" style={{ marginTop: '14px' }}>
+              Share your goal in plain language—we&apos;ll recommend the simplest practical path.
+            </p>
+          </div>
+          <Link to="/contact" className="btn btn-accent">
+            Start a Project &rarr;
+          </Link>
         </div>
       </section>
     </>

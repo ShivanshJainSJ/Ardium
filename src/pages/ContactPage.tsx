@@ -223,61 +223,24 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="page-hero">
+      <section className="page-header-light">
         <div className="container">
-          <span className="mono-badge section-eyebrow">START A PROJECT</span>
-          <h1 className="page-title">Let&apos;s talk about what you&apos;re building.</h1>
-          <p className="page-subtitle">
+          <span className="eyebrow-mono accent">START A PROJECT</span>
+          <h1 className="page-title-xl">
+            Let&apos;s talk about what you&apos;re <span className="serif-italic">building</span>.
+          </h1>
+          <p className="editorial-lead">
             Fill out the quick form or message us directly on WhatsApp. No pushy sales calls—just an honest look at how we can help.
           </p>
         </div>
       </section>
 
-      <section className="section-editorial">
+      <section className="section-light">
         <div className="container">
           <div className="contact-layout">
-            {/* Left Column: Direct Contact */}
-            <aside className="contact-sidebar">
-              <div>
-                <span className="mono-label">DIRECT EMAIL</span>
-                <div className="copy-row">
-                  <a href="mailto:hello@ardium.tech" style={{ fontSize: '16px', fontWeight: 500 }}>
-                    hello@ardium.tech
-                  </a>
-                  <button type="button" className="copy-btn" onClick={handleCopyEmail}>
-                    Copy
-                  </button>
-                </div>
-              </div>
-
-              <div className="contact-block">
-                <span className="mono-label" style={{ marginBottom: '12px' }}>WHATSAPP</span>
-                <a
-                  href="https://wa.me/917900921775?text=Hi%20Ardium%2C%20I%27d%20like%20to%20discuss%20a%20project."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-full whatsapp-btn"
-                >
-                  Chat on WhatsApp &rarr;
-                </a>
-              </div>
-
-              <div className="contact-block">
-                <span className="mono-label">GOOD TO KNOW</span>
-                <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginTop: '8px', lineHeight: 1.6 }}>
-                  Not sure about the technical details or budget? That&apos;s completely fine. Just explain what you want to achieve.
-                </p>
-              </div>
-
-              <div className="contact-block">
-                <span className="mono-label" style={{ marginBottom: '12px' }}>CONNECT</span>
-                <SocialLinks />
-              </div>
-            </aside>
-
-            {/* Right Column: Lead-Generation Form */}
-            <div className="contact-form-card">
-              <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            {/* Left Column: Lead-Generation Form */}
+            <div className="editorial-form-card">
+              <form onSubmit={handleSubmit} noValidate>
                 {/* Honeypot spam protection */}
                 <input
                   type="text"
@@ -290,8 +253,8 @@ export default function ContactPage() {
                   style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px' }}
                 />
 
-                <div className="form-row">
-                  <div className="form-group">
+                <div className="form-grid-2">
+                  <div className="form-field">
                     <label htmlFor="fullName" className="form-label">Full name *</label>
                     <input
                       id="fullName"
@@ -305,7 +268,7 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <div className="form-group">
+                  <div className="form-field">
                     <label htmlFor="email" className="form-label">Email address *</label>
                     <input
                       id="email"
@@ -320,7 +283,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="form-group">
+                <div className="form-field">
                   <label htmlFor="serviceCategory" className="form-label">Service category *</label>
                   <select
                     id="serviceCategory"
@@ -337,12 +300,12 @@ export default function ContactPage() {
                   </select>
                 </div>
 
-                <div className="form-group">
-                  <label htmlFor="description" className="form-label">Short project description *</label>
+                <div className="form-field">
+                  <label htmlFor="description" className="form-label">Project description *</label>
                   <textarea
                     id="description"
                     name="description"
-                    className="form-input form-textarea"
+                    className="form-textarea"
                     placeholder="Not sure about the technical details or budget? That's completely fine. Just explain what you want to achieve."
                     value={formData.description}
                     onChange={handleChange}
@@ -350,25 +313,23 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <div>
+                <div style={{ marginBottom: '20px' }}>
                   <button
                     type="button"
-                    className="optional-toggle-btn"
+                    className="btn btn-sm btn-outline"
                     aria-expanded={showOptional}
                     onClick={() => setShowOptional((prev) => !prev)}
                   >
-                    <span>
-                      {showOptional
-                        ? '− Hide optional details'
-                        : '+ Add optional details (phone, budget, timeline)'}
-                    </span>
+                    {showOptional
+                      ? '− Hide optional details'
+                      : '+ Add optional details (phone/WhatsApp, budget, timeline)'}
                   </button>
                 </div>
 
                 {showOptional && (
-                  <div className="optional-fields-box">
-                    <div className="form-row">
-                      <div className="form-group">
+                  <div style={{ paddingTop: '14px', borderTop: '1px solid var(--border-light)', marginBottom: '12px' }}>
+                    <div className="form-grid-2">
+                      <div className="form-field">
                         <label htmlFor="phone" className="form-label">Phone / WhatsApp (optional)</label>
                         <input
                           id="phone"
@@ -381,7 +342,7 @@ export default function ContactPage() {
                         />
                       </div>
 
-                      <div className="form-group">
+                      <div className="form-field">
                         <label htmlFor="organization" className="form-label">Business / Organization (optional)</label>
                         <input
                           id="organization"
@@ -395,8 +356,8 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="form-row">
-                      <div className="form-group">
+                    <div className="form-grid-2">
+                      <div className="form-field">
                         <label htmlFor="budget" className="form-label">Budget range (optional)</label>
                         <select
                           id="budget"
@@ -413,7 +374,7 @@ export default function ContactPage() {
                         </select>
                       </div>
 
-                      <div className="form-group">
+                      <div className="form-field">
                         <label htmlFor="timeline" className="form-label">Expected timeline (optional)</label>
                         <input
                           id="timeline"
@@ -427,7 +388,7 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="form-group">
+                    <div className="form-field">
                       <label htmlFor="referenceUrl" className="form-label">Reference website / link (optional)</label>
                       <input
                         id="referenceUrl"
@@ -440,28 +401,67 @@ export default function ContactPage() {
                       />
                     </div>
 
-                    <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                    <p style={{ fontSize: '12.5px', color: 'var(--ink-muted)', lineHeight: 1.5, marginBottom: '12px' }}>
                       Budget options are inquiry ranges to help understand your goals—final quotes are confirmed after reviewing project scope and feasibility.
                     </p>
                   </div>
                 )}
 
-                <button type="submit" className="btn btn-mono btn-full" disabled={submitting}>
-                  {submitting ? 'Sending inquiry...' : 'Send Inquiry'}
-                </button>
-
                 {status.message && (
-                  <div className={`form-feedback ${status.type}`} role="status" aria-live="polite">
+                  <div className={`form-alert ${status.type}`} role="status" aria-live="polite">
                     <p>{status.message}</p>
                     {status.timestamp && (
-                      <p style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '4px', fontFamily: 'var(--font-mono)' }}>
+                      <p style={{ fontSize: '11.5px', marginTop: '4px', fontFamily: 'var(--font-mono)' }}>
                         Reference timestamp: {new Date(status.timestamp).toLocaleString()}
                       </p>
                     )}
                   </div>
                 )}
+
+                <button type="submit" className="btn btn-primary btn-full" disabled={submitting}>
+                  {submitting ? 'Sending inquiry...' : 'Send Inquiry →'}
+                </button>
               </form>
             </div>
+
+            {/* Right Column: Direct Contact Sidebar */}
+            <aside className="contact-sidebar-card">
+              <div>
+                <span className="eyebrow-mono">DIRECT EMAIL</span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginTop: '8px' }}>
+                  <a href="mailto:hello@ardium.tech" style={{ fontSize: '16px', fontWeight: 600 }}>
+                    hello@ardium.tech
+                  </a>
+                  <button type="button" className="btn btn-sm btn-outline" onClick={handleCopyEmail}>
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div style={{ paddingTop: '18px', borderTop: '1px solid var(--border-light)' }}>
+                <span className="eyebrow-mono" style={{ marginBottom: '10px' }}>WHATSAPP</span>
+                <a
+                  href="https://wa.me/917900921775?text=Hi%20Ardium%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-accent btn-full"
+                >
+                  Chat on WhatsApp &rarr;
+                </a>
+              </div>
+
+              <div style={{ paddingTop: '18px', borderTop: '1px solid var(--border-light)' }}>
+                <span className="eyebrow-mono">GOOD TO KNOW</span>
+                <p style={{ fontSize: '14px', color: 'var(--ink-secondary)', marginTop: '8px', lineHeight: 1.6 }}>
+                  Not sure about the technical details or budget? That&apos;s completely fine. Just explain what you want to achieve.
+                </p>
+              </div>
+
+              <div style={{ paddingTop: '18px', borderTop: '1px solid var(--border-light)' }}>
+                <span className="eyebrow-mono" style={{ marginBottom: '10px' }}>CONNECT</span>
+                <SocialLinks className="footer-socials" />
+              </div>
+            </aside>
           </div>
         </div>
       </section>
