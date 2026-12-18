@@ -79,6 +79,41 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const onContextMenu = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      e.preventDefault();
+    };
+
+    const onDragStart = (e) => {
+      if (e.target?.tagName?.toLowerCase() === 'img') {
+        e.preventDefault();
+      }
+    };
+
+    const onKeyDown = (e) => {
+      const key = e.key?.toLowerCase();
+      if (
+        e.key === 'F12' ||
+        ((e.ctrlKey || e.metaKey) && ['u', 's'].includes(key)) ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('contextmenu', onContextMenu);
+    document.addEventListener('dragstart', onDragStart);
+    document.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.removeEventListener('contextmenu', onContextMenu);
+      document.removeEventListener('dragstart', onDragStart);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
+
   return (
     <BrowserRouter>
       <a href="#main-content" className="skip-link">

@@ -15,12 +15,35 @@ interface ContactPayload {
   botcheck?: string;
 }
 
+const SECURITY_HEADERS: Record<string, string> = {
+  'X-Frame-Options': 'DENY',
+  'Content-Security-Policy': "frame-ancestors 'none'",
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+};
+
+const SCRAPER_UA_RE = /httrack|webcopier|sitesucker|offline explorer|teleport pro|webzip/i;
+
+function withSecurityHeaders(res: Response): Response {
+  const headers = new Headers(res.headers);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(k, v);
+  }
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers,
+  });
+}
+
 function jsonResponse(body: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       'Content-Type': 'application/json',
       'Cache-Control': 'no-store',
+      ...SECURITY_HEADERS,
     },
   });
 }
@@ -29,6 +52,11 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const ua = request.headers.get('user-agent') || '';
+    if (SCRAPER_UA_RE.test(ua)) {
+      return new Response('Forbidden', { status: 403, headers: SECURITY_HEADERS });
+    }
+
     const url = new URL(request.url);
 
     if (url.pathname === '/api/contact' && request.method === 'POST') {
@@ -84,6 +112,7 @@ export default {
       });
     }
 
-    return env.ASSETS.fetch(request);
+    const assetRes = await env.ASSETS.fetch(request);
+    return withSecurityHeaders(assetRes);
   },
 };

@@ -83,4 +83,7 @@ function localContactApiPlugin() {
 
 export default defineConfig({
   plugins: [react(), localContactApiPlugin()],
+  build: {
+    sourcemap: false,
+  },
 });
