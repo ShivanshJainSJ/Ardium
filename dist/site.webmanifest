@@ -1,0 +1,14 @@
+{
+  "name": "Ardium",
+  "short_name": "Ardium",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#5950FC",
+  "background_color": "#F7F5F0",
+  "display": "standalone"
+}
