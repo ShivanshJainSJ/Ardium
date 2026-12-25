@@ -44,6 +44,20 @@ interface ContactLocationState {
   presetTimeline?: string;
 }
 
+async function fetchWithTimeout(
+  input: RequestInfo | URL,
+  init: RequestInit,
+  timeoutMs = 12000
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 export default function ContactPage() {
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -124,7 +138,7 @@ export default function ContactPage() {
 
     try {
       // 1. Server-side validation, spam honeypot check, categorization & timestamping
-      const validationRes = await fetch('/api/contact', {
+      const validationRes = await fetchWithTimeout('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -170,7 +184,7 @@ export default function ContactPage() {
       }
 
       const s = validation.sanitized;
-      const web3Res = await fetch('https://api.web3forms.com/submit', {
+      const web3Res = await fetchWithTimeout('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -222,11 +236,13 @@ export default function ContactPage() {
             'Unable to send right now. Please message us on WhatsApp or email hello@ardium.tech.',
         });
       }
-    } catch {
+    } catch (err) {
+      const isTimeout = err instanceof DOMException && err.name === 'AbortError';
       setStatus({
         type: 'error',
-        message:
-          'Network error while sending. Please message us on WhatsApp or email hello@ardium.tech.',
+        message: isTimeout
+          ? 'The request timed out. Please try again or message us directly on WhatsApp.'
+          : 'Network error while sending. Please message us on WhatsApp or email hello@ardium.tech.',
       });
     } finally {
       setSubmitting(false);
