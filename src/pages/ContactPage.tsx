@@ -8,12 +8,18 @@ const SERVICE_CATEGORIES = [
   'Custom Software',
   'AI Solutions',
   'Business Automation',
-  'Graphic Design',
+  'Graphic & Creative Design',
   'Video Production',
   'Audio & Voice',
   'Multiple Services',
   'Not Sure Yet / Other',
 ];
+
+function normalizeCategory(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  if (raw === 'Graphic Design') return 'Graphic & Creative Design';
+  return SERVICE_CATEGORIES.includes(raw) ? raw : undefined;
+}
 
 const BUDGET_RANGES = [
   'Under ₹2,000',
@@ -38,7 +44,8 @@ export default function ContactPage() {
   const [searchParams] = useSearchParams();
   const state = location.state as ContactLocationState | null;
   const queryService = searchParams.get('service');
-  const presetCategory = state?.presetCategory || queryService || undefined;
+  const rawPreset = state?.presetCategory || queryService || undefined;
+  const presetCategory = normalizeCategory(rawPreset);
 
   const hasPresetOptional = Boolean(state?.presetBudget || state?.presetTimeline);
   const [showOptional, setShowOptional] = useState(hasPresetOptional);
@@ -306,7 +313,7 @@ export default function ContactPage() {
                     id="description"
                     name="description"
                     className="form-textarea"
-                    placeholder="Not sure about the technical details or budget? That's completely fine. Just explain what you want to achieve."
+                    placeholder="Describe what you're looking to build, any key features or goals, and links to examples you like..."
                     value={formData.description}
                     onChange={handleChange}
                     required
@@ -317,7 +324,8 @@ export default function ContactPage() {
                   <button
                     type="button"
                     className="btn btn-sm btn-outline"
-                    aria-expanded={showOptional}
+                    aria-expanded={Boolean(showOptional)}
+                    aria-controls="optional-details-panel"
                     onClick={() => setShowOptional((prev) => !prev)}
                   >
                     {showOptional
@@ -327,7 +335,7 @@ export default function ContactPage() {
                 </div>
 
                 {showOptional && (
-                  <div style={{ paddingTop: '14px', borderTop: '1px solid var(--border-light)', marginBottom: '12px' }}>
+                  <div id="optional-details-panel" style={{ paddingTop: '14px', borderTop: '1px solid var(--border-light)', marginBottom: '12px' }}>
                     <div className="form-grid-2">
                       <div className="form-field">
                         <label htmlFor="phone" className="form-label">Phone / WhatsApp (optional)</label>
@@ -453,7 +461,7 @@ export default function ContactPage() {
               <div style={{ paddingTop: '18px', borderTop: '1px solid var(--border-light)' }}>
                 <span className="eyebrow-mono">GOOD TO KNOW</span>
                 <p style={{ fontSize: '14px', color: 'var(--ink-secondary)', marginTop: '8px', lineHeight: 1.6 }}>
-                  Not sure about the technical details or budget? That&apos;s completely fine. Just explain what you want to achieve.
+                  Not sure about the technical details or budget? That&apos;s completely fine. Just explain what you want to achieve—we&apos;ll help you figure out the simplest practical scope.
                 </p>
               </div>
 

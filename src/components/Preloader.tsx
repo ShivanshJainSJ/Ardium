@@ -76,7 +76,7 @@ export default function Preloader() {
         </svg>
 
         <div className="preloader-wordmark-mask">
-          <span className="preloader-wordmark">Ardium</span>
+          <span className="preloader-wordmark">ardium</span>
         </div>
         <div className="preloader-track">
           <div className="preloader-bar" />

@@ -19,7 +19,7 @@ const PROCESS_STEPS = [
   },
   {
     num: '03',
-    title: 'We plan scope, budget and timeline.',
+    title: 'We plan scope, budget, and timeline.',
     desc: 'Before any work begins, you receive a plain-English breakdown of deliverables, honest feasibility notes, timeline, and pricing.',
   },
   {
@@ -86,11 +86,11 @@ export default function HomePage() {
             <div className="hero-sig-left">
               <div className="hero-wordmark-lockup">
                 <ArdiumLogoSvg size={64} className="hero-logo-anim" animateTrace />
-                <h1 className="hero-wordmark-xl hero-wordmark-sheen">Ardium</h1>
+                <h1 className="hero-wordmark-xl hero-wordmark-sheen">ardium</h1>
               </div>
 
               <p className="hero-sig-sub">
-                Independent digital solutions studio. Websites, apps, custom software, AI, automation, and creative production.
+                Independent software and AI company. Websites, apps, custom software, AI, automation, and creative production.
               </p>
 
               <div className="hero-cta-row">
@@ -163,7 +163,7 @@ export default function HomePage() {
               <div>
                 <span className="eyebrow-mono accent">ABOUT ARDIUM</span>
                 <h2 className="section-heading">
-                  A founder-operated studio built for <span className="serif-italic">real</span> problems.
+                  A founder-operated technology company built for <span className="serif-italic">real</span> problems.
                 </h2>
                 <div className="about-prose" style={{ marginTop: '24px' }}>
                   <p>

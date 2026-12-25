@@ -24,14 +24,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'Web Application & Brand System',
     year: '2026',
     whatItDoes:
-      'A multi-page digital studio platform that guides visitors from rough ideas to scoped project inquiries across eight service disciplines.',
+      'A multi-page web application that guides visitors from rough ideas to scoped project inquiries across eight service disciplines.',
     problem:
       'Individuals and small businesses often struggle to understand technical agency offerings or figure out how to scope a project before reaching out.',
     solution:
-      'Designed and engineered a fast single-page web application with an interactive eight-service catalog, a preliminary project scope estimator, and a server-validated inquiry pipeline on Cloudflare Workers.',
+      'Designed and engineered a multi-page React web application with an interactive eight-service catalog, a preliminary project scope estimator, and a server-validated inquiry pipeline on Cloudflare Workers.',
     technologies: ['React', 'TypeScript', 'Vite', 'Cloudflare Workers'],
-    liveUrl: 'https://ardium.tech',
-    note: 'In-House Studio Build',
-    hasScreenshot: false,
+    note: 'In-House Platform Build',
+    hasScreenshot: true,
   },
 ];

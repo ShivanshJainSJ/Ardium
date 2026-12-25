@@ -191,7 +191,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     num: '06',
     title: 'Graphic & Creative Design',
     shortTitle: 'Design',
-    contactCategory: 'Graphic Design',
+    contactCategory: 'Graphic & Creative Design',
     summary:
       'Logos, brand identity, social media graphics, ad creatives, posters, banners, and pitch presentations.',
     exampleUseCase: 'A cohesive brand kit, launch posters, and ad creatives.',

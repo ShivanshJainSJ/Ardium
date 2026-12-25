@@ -12,13 +12,13 @@ import {
 
 const SCENES = [
   { id: 'websites', label: 'Websites' },
-  { id: 'mobile', label: 'Apps' },
-  { id: 'software', label: 'Software' },
-  { id: 'ai', label: 'AI' },
-  { id: 'video-image', label: 'Video & Image' },
-  { id: 'graphic-design', label: 'Design' },
+  { id: 'mobile', label: 'Mobile Apps' },
+  { id: 'software', label: 'Custom Software' },
+  { id: 'ai', label: 'AI Solutions' },
   { id: 'automation', label: 'Automation' },
-  { id: 'audio', label: 'Audio' },
+  { id: 'graphic-design', label: 'Design' },
+  { id: 'video-image', label: 'Video' },
+  { id: 'audio', label: 'Audio & Voice' },
 ] as const;
 
 const SCENE_ACTIVE_MS = 3500;

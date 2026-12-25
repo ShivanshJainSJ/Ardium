@@ -18,7 +18,7 @@ export default function ServiceGraphic({ categoryId }: ServiceGraphicProps) {
             </div>
             <div className="sv-site-body">
               <div className="sv-site-nav">
-                <span className="sv-site-logo">Studio&trade;</span>
+                <span className="sv-site-logo">Brand&trade;</span>
                 <div className="sv-site-links">
                   <span>Work</span>
                   <span>Services</span>
@@ -46,7 +46,7 @@ export default function ServiceGraphic({ categoryId }: ServiceGraphicProps) {
           <div className="sv-mobile-insert">
             <div className="sv-mobile-notch" />
             <div className="sv-mobile-mini-nav">
-              <span>Studio</span>
+              <span>Brand</span>
               <span className="sv-burger"><i /><i /></span>
             </div>
             <div className="sv-mobile-mini-hero">

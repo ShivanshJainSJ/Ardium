@@ -33,24 +33,50 @@ export default function PortfolioSection() {
                   </span>
                 </div>
 
-                <div className="work-placeholder-canvas">
-                  <div>
-                    <span className="eyebrow-mono" style={{ color: 'var(--ardium-lavender)' }}>
-                      LIVE PLATFORM
+                <div className="work-platform-preview" aria-hidden="true">
+                  <div className="work-preview-chrome">
+                    <div className="sv-win-dots"><i /><i /><i /></div>
+                    <span className="work-preview-url">https://ardium.tech</span>
+                    <span className="sv-mono-xs" style={{ color: '#4ADE80' }}>LIVE</span>
+                  </div>
+
+                  <div className="work-preview-hero">
+                    <span className="sv-mono-xs" style={{ color: 'var(--ardium-lavender)' }}>
+                      PLATFORM ARCHITECTURE
                     </span>
                     <h3
                       className="display-title"
-                      style={{ fontSize: 'clamp(26px, 3vw, 36px)', marginTop: '12px' }}
+                      style={{ fontSize: 'clamp(22px, 2.4vw, 28px)', marginTop: '8px' }}
                     >
                       {project.name}
                     </h3>
+                    <p style={{ fontSize: '13px', color: 'var(--ink-light-secondary)', marginTop: '6px' }}>
+                      Multi-page React &amp; TypeScript frontend backed by Cloudflare Workers.
+                    </p>
                   </div>
 
-                  <p style={{ fontSize: '13.5px', color: 'var(--ink-light-secondary)', maxWidth: '38ch' }}>
-                    {project.hasScreenshot
-                      ? 'Verified production screenshot.'
-                      : 'Production build live at ardium.tech. Verified project screenshots will be added here as client permissions and visual assets are finalized.'}
-                  </p>
+                  <div className="work-preview-modules">
+                    <div className="work-preview-module">
+                      <span className="sv-mono-xs" style={{ color: 'var(--ardium-lavender)' }}>01 / CATALOG</span>
+                      <strong>8 Service Disciplines</strong>
+                      <span>Interactive previews &amp; specs</span>
+                    </div>
+                    <div className="work-preview-module">
+                      <span className="sv-mono-xs" style={{ color: 'var(--ardium-lavender)' }}>02 / SCOPING</span>
+                      <strong>Project Estimator</strong>
+                      <span>Guided scope &amp; effort tier</span>
+                    </div>
+                    <div className="work-preview-module">
+                      <span className="sv-mono-xs" style={{ color: 'var(--ardium-lavender)' }}>03 / PIPELINE</span>
+                      <strong>/api/contact Worker</strong>
+                      <span>Server-validated lead flow</span>
+                    </div>
+                    <div className="work-preview-module">
+                      <span className="sv-mono-xs" style={{ color: 'var(--ardium-lavender)' }}>04 / HANDOVER</span>
+                      <strong>Client-Ready UI</strong>
+                      <span>Accessible &amp; responsive</span>
+                    </div>
+                  </div>
                 </div>
               </div>
 

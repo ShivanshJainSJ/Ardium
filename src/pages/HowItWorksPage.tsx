@@ -16,7 +16,7 @@ const JOURNEY_STEPS = [
   },
   {
     step: '03',
-    title: 'We plan scope, budget and timeline.',
+    title: 'We plan scope, budget, and timeline.',
     desc: 'You receive a transparent breakdown of deliverables, honest feasibility notes, timeline, and pricing before work starts.',
   },
   {

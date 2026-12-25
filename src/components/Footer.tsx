@@ -4,7 +4,7 @@ import ArdiumLogoSvg from './ArdiumLogoSvg';
 import SocialLinks from './SocialLinks';
 
 export default function Footer() {
-  const [toast, setToast] = useState('');
+  const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -12,8 +12,8 @@ export default function Footer() {
     } catch {
       // ignore clipboard errors
     }
-    setToast('Copied hello@ardium.tech');
-    window.setTimeout(() => setToast(''), 2500);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
   };
 
   return (
@@ -22,10 +22,10 @@ export default function Footer() {
         <div>
           <Link to="/" className="nav-brand" aria-label="Ardium home">
             <ArdiumLogoSvg size={24} />
-            <span className="nav-wordmark">Ardium</span>
+            <span className="nav-wordmark">ardium</span>
           </Link>
           <p className="footer-tagline">
-            Your Ideas. Our Expertise. Real Solutions. An independent digital solutions studio founded in India.
+            Your Ideas. Our Expertise. Real Solutions. An independent software, AI, and digital solutions company founded in India.
           </p>
         </div>
 
@@ -50,14 +50,33 @@ export default function Footer() {
           </span>
           <ul className="footer-nav-list">
             <li>
-              <button
-                type="button"
-                className="footer-copy-email"
-                onClick={handleCopyEmail}
-                title="Click to copy hello@ardium.tech"
-              >
-                hello@ardium.tech
-              </button>
+              <div className="footer-email-row">
+                <a href="mailto:hello@ardium.tech">hello@ardium.tech</a>
+                <button
+                  type="button"
+                  className={`footer-copy-btn${copied ? ' copied' : ''}`}
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address hello@ardium.tech"
+                  title="Copy hello@ardium.tech"
+                >
+                  {copied ? (
+                    <>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      <span>Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </li>
             <li>
               <a
@@ -74,17 +93,11 @@ export default function Footer() {
       </div>
 
       <div className="container footer-bottom">
-        <span>&copy; 2026 Ardium. All rights reserved.</span>
+        <span>&copy; 2026 ardium. All rights reserved.</span>
         <span className="eyebrow-mono" style={{ color: 'var(--ink-light-muted)' }}>
-          DIGITAL SOLUTIONS STUDIO
+          SOFTWARE, AI &amp; DIGITAL SOLUTIONS
         </span>
       </div>
-
-      {toast && (
-        <div className="toast" role="status" aria-live="polite">
-          {toast}
-        </div>
-      )}
     </footer>
   );
 }

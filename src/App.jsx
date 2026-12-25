@@ -102,6 +102,7 @@ function AnimatedRoutes() {
       <Routes location={location}>
         <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<ServicesPage />} />
+        <Route path="/services/design" element={<Navigate to="/services/design-creative" replace />} />
         <Route path="/services/:serviceId" element={<ServicesPage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/estimator" element={<EstimatorPage />} />

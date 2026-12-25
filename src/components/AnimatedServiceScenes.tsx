@@ -509,7 +509,7 @@ export function SceneAudioVoice({ isPlaying }: SceneProps) {
     <div className="scene-audio-box">
       <div className="sv-daw-header anim-el anim-fade-in" style={{ '--d': '0ms' } as React.CSSProperties}>
         <div>
-          <span className="sv-mono-xs" style={{ color: '#4ADE80' }}>● STUDIO CAPTURE</span>
+          <span className="sv-mono-xs" style={{ color: '#4ADE80' }}>● LIVE CAPTURE</span>
           <strong style={{ display: 'block', fontSize: '14px', marginTop: '2px' }}>VO_Master_Clean.wav</strong>
         </div>
         <span className="sv-lufs-badge anim-el anim-fade-in" style={{ '--d': '1750ms' } as React.CSSProperties}>

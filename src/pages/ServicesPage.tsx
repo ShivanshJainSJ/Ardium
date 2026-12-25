@@ -6,10 +6,13 @@ import { SERVICE_CATEGORIES } from '../data/services';
 
 export default function ServicesPage() {
   const { serviceId } = useParams<{ serviceId?: string }>();
-  const [activeSection, setActiveSection] = useState<string>(serviceId || SERVICE_CATEGORIES[0].id);
+  const [activeSection, setActiveSection] = useState<string>(serviceId || '');
 
   useEffect(() => {
-    if (!serviceId) return;
+    if (!serviceId) {
+      setActiveSection('');
+      return;
+    }
     setActiveSection(serviceId);
     const target = document.getElementById(serviceId);
     if (target) {
@@ -18,6 +21,27 @@ export default function ServicesPage() {
       }, 80);
     }
   }, [serviceId]);
+
+  useEffect(() => {
+    const sections = SERVICE_CATEGORIES.map((cat) => document.getElementById(cat.id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-20% 0px -55% 0px', threshold: 0 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
@@ -51,6 +75,7 @@ export default function ServicesPage() {
           <div
             key={cat.id}
             id={cat.id}
+            className="service-section-band"
             style={{
               backgroundColor: idx % 2 === 0 ? 'var(--bg-light)' : 'var(--bg-stone)',
               padding: 'clamp(48px, 6vw, 76px) 0',

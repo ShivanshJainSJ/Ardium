@@ -39,7 +39,7 @@ export default function AboutPage() {
               <div className="about-prose">
                 <span className="eyebrow-mono accent">01 / OUR STORY &amp; APPROACH</span>
                 <h2 className="display-title" style={{ fontSize: 'clamp(26px, 3vw, 36px)', color: 'var(--ink-dark)' }}>
-                  Studio craft without agency bloat.
+                  Focused engineering without agency bloat.
                 </h2>
                 <p>
                   Getting a clean website, mobile app, custom business tool, or creative campaign built often feels either overpriced by large agencies or unreliable when pieced together across disconnected freelancers.

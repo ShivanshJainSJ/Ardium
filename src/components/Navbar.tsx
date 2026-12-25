@@ -37,7 +37,7 @@ export default function Navbar() {
       <div className="container nav-inner">
         <Link to="/" className="nav-brand" aria-label="Ardium home">
           <ArdiumLogoSvg size={26} />
-          <span className="nav-wordmark">Ardium</span>
+          <span className="nav-wordmark">ardium</span>
         </Link>
 
         <nav className="nav-links" aria-label="Primary navigation">
