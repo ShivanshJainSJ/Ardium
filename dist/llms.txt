@@ -1,0 +1,25 @@
+# ardium (ardium.tech)
+
+> Independent software and AI company based in Gurugram, Haryana, India. We build custom web & mobile apps, business automations, AI systems, and digital media—alongside our own software products.
+
+- Registered: MSME (Udyam) Registered `UDYAM-HR-05-0222018`
+- Location: Gurugram, Haryana, India
+- Contact Email: hello@ardium.tech
+- WhatsApp: https://wa.me/918920347603
+
+## Key Pages
+- [Home](https://ardium.tech/): Overview, interactive service showcase, selected work, process, and FAQs.
+- [Services](https://ardium.tech/services): Full breakdown of our 8 service disciplines:
+  - Websites & Web Applications (`/services/websites`)
+  - Mobile Applications (`/services/mobile-apps`)
+  - Custom Software (`/services/custom-software`)
+  - AI Solutions (`/services/ai-solutions`)
+  - Business Automation (`/services/business-automation`)
+  - Graphic & Creative Design (`/services/design-creative`)
+  - Video Production & Editing (`/services/video-production`)
+  - Audio & Voice Solutions (`/services/audio-voice`)
+- [How It Works](https://ardium.tech/how-it-works): 6-step project journey, scoping, and ownership terms.
+- [Project Estimator](https://ardium.tech/estimator): Interactive scope and budget estimator.
+- [About](https://ardium.tech/about): Leadership and company background.
+- [Careers](https://ardium.tech/careers): Open remote internship roles.
+- [Start a Project / Contact](https://ardium.tech/contact): Inquiry form and direct contact channels.

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "name": "ardium",
+  "url": "https://ardium.tech",
+  "description": "Independent software and AI company building custom web and mobile apps, business automations, AI systems, and digital media.",
+  "contact": {
+    "email": "hello@ardium.tech",
+    "url": "https://ardium.tech/contact"
+  },
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/services", "title": "Services" },
+    { "path": "/how-it-works", "title": "How It Works" },
+    { "path": "/estimator", "title": "Project Estimator" },
+    { "path": "/about", "title": "About" },
+    { "path": "/careers", "title": "Careers" },
+    { "path": "/contact", "title": "Start a Project" }
+  ]
+}

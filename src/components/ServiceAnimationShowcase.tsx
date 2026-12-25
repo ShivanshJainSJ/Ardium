@@ -98,7 +98,11 @@ function SceneRow({ service, index, reducedMotion, onVisible }: SceneRowProps) {
           >
             Inquire &rarr;
           </Link>
-          <Link to={`/services/${service.id}`} className="editorial-link">
+          <Link
+            to={`/services/${service.id}`}
+            className="editorial-link"
+            aria-label={`Explore ${service.title} details`}
+          >
             Explore details
           </Link>
         </div>
