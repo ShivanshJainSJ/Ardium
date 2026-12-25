@@ -30,6 +30,48 @@
   max-width: 100%;
 }
 
+.hero-wordmark-3d-stage {
+  perspective: 950px;
+}
+
+.hero-wordmark-3d-root {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-wordmark-3d-layer {
+  position: absolute;
+  inset: 0;
+  color: #3730A3;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-wordmark-3d-front {
+  position: relative;
+  transform: translateZ(16px);
+  background: linear-gradient(
+    125deg,
+    #4338CA 0%,
+    #5950FC 38%,
+    #A7A2FF 52%,
+    #5950FC 68%,
+    #312E81 100%
+  );
+  background-size: 220% 100%;
+  background-position: 150% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 14px 24px rgba(89, 80, 252, 0.28));
+  animation:
+    hero-sheen-in 560ms var(--ease-editorial) 480ms both,
+    hero-sheen-sweep 1200ms var(--ease-editorial) 820ms both;
+}
+
 .hero-wordmark-xl {
   font-family: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(46px, 5.4vw, 80px);

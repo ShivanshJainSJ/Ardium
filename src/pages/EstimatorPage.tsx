@@ -232,7 +232,7 @@ export default function EstimatorPage() {
     window.setTimeout(() => setToast(''), 2500);
   };
 
-  const whatsappUrl = `https://wa.me/919616817576?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/918920347603?text=${encodeURIComponent(
     `Hi Ardium, I used your Project Estimator:\n\n${compiledDescription}`
   )}`;
 

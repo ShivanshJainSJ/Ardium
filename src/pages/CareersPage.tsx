@@ -78,7 +78,7 @@ export default function CareersPage() {
               const mailtoHref = `mailto:hello@ardium.tech?subject=${encodeURIComponent(
                 emailSubject
               )}&body=${encodeURIComponent(emailBody)}`;
-              const whatsappHref = `https://wa.me/919616817576?text=${encodeURIComponent(
+              const whatsappHref = `https://wa.me/918920347603?text=${encodeURIComponent(
                 `Hi Ardium, I'd like to apply for the ${role.title} (${role.mode}) internship.`
               )}`;
 

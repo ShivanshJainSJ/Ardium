@@ -454,7 +454,7 @@ export default function ContactPage() {
               <div style={{ paddingTop: '18px', borderTop: '1px solid var(--border-light)' }}>
                 <span className="eyebrow-mono" style={{ marginBottom: '10px' }}>WHATSAPP</span>
                 <a
-                  href={`https://wa.me/919616817576?text=${encodeURIComponent(
+                  href={`https://wa.me/918920347603?text=${encodeURIComponent(
                     `Hi Ardium, I'd like to discuss a ${formData.serviceCategory} project.${
                       formData.description.trim() ? `\n\n${formData.description.trim()}` : ''
                     }`

@@ -76,6 +76,25 @@ const HOME_FAQS = [
 
 export default function HomePage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [wordmarkTilt, setWordmarkTilt] = useState({ rx: 0, ry: 0 });
+
+  const handleWordmarkMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setWordmarkTilt({
+      rx: Number((-y * 18).toFixed(2)),
+      ry: Number((x * 22).toFixed(2)),
+    });
+  };
+
+  const resetWordmarkTilt = () => setWordmarkTilt({ rx: 0, ry: 0 });
 
   return (
     <>
@@ -84,9 +103,33 @@ export default function HomePage() {
         <div className="container">
           <div className="hero-sig-grid">
             <div className="hero-sig-left">
-              <div className="hero-wordmark-lockup">
+              <div
+                className="hero-wordmark-lockup hero-wordmark-3d-stage"
+                onMouseMove={handleWordmarkMove}
+                onMouseLeave={resetWordmarkTilt}
+              >
                 <ArdiumLogoSvg size={64} className="hero-logo-anim" animateTrace />
-                <h1 className="hero-wordmark-xl hero-wordmark-sheen">ardium</h1>
+                <div
+                  className="hero-wordmark-3d-root"
+                  style={{
+                    transform: `rotateX(${wordmarkTilt.rx}deg) rotateY(${wordmarkTilt.ry}deg)`,
+                  }}
+                >
+                  {[1, 2, 3, 4, 5, 6, 7].map((layer) => (
+                    <span
+                      key={layer}
+                      aria-hidden="true"
+                      className="hero-wordmark-xl hero-wordmark-3d-layer"
+                      style={{
+                        transform: `translateZ(${-layer * 2.2}px)`,
+                        opacity: Number((0.36 - layer * 0.042).toFixed(3)),
+                      }}
+                    >
+                      ardium
+                    </span>
+                  ))}
+                  <h1 className="hero-wordmark-xl hero-wordmark-3d-front">ardium</h1>
+                </div>
               </div>
 
               <p className="hero-sig-sub">
@@ -309,7 +352,7 @@ export default function HomePage() {
                 Start a Project &rarr;
               </Link>
               <a
-                href="https://wa.me/919616817576?text=Hi%20Ardium%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                href="https://wa.me/918920347603?text=Hi%20Ardium%2C%20I%27d%20like%20to%20discuss%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-outline"
