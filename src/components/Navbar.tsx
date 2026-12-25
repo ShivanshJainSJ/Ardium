@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import ArdiumLogoSvg from './ArdiumLogoSvg';
+import { PillBase } from '@/components/ui/3d-adaptive-navigation-bar';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -15,6 +16,14 @@ export default function Navbar() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const activePillId =
+    location.pathname === '/' && location.hash === '#work'
+      ? '/#work'
+      : location.pathname.startsWith('/services')
+      ? '/services'
+      : NAV_ITEMS.find((i) => i.to === location.pathname)?.to ?? '/';
 
   useEffect(() => {
     const onScroll = () => {
@@ -40,36 +49,16 @@ export default function Navbar() {
           <span className="nav-wordmark">ardium</span>
         </Link>
 
-        <nav className="nav-links" aria-label="Primary navigation">
-          {NAV_ITEMS.map((item) => {
-            if (item.to === '/#work') {
-              const isWorkActive = location.pathname === '/' && location.hash === '#work';
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`nav-link${isWorkActive ? ' active' : ''}`}
-                >
-                  {item.label}
-                  <span className="nav-active-bar" aria-hidden="true" />
-                </Link>
-              );
-            }
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  `nav-link${isActive && location.hash !== '#work' ? ' active' : ''}`
-                }
-              >
-                {item.label}
-                <span className="nav-active-bar" aria-hidden="true" />
-              </NavLink>
-            );
-          })}
-        </nav>
+        <div className="nav-links">
+          <PillBase
+            items={NAV_ITEMS.map((item) => ({ id: item.to, label: item.label }))}
+            activeId={activePillId}
+            onSelect={(to) => navigate(to)}
+            collapsedWidth={136}
+            expandedWidth={480}
+            height={42}
+          />
+        </div>
 
         <div className="nav-actions">
           <Link to="/contact" className="btn btn-sm btn-primary nav-cta-btn">
