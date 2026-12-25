@@ -27,7 +27,7 @@ export default function AboutPage() {
             Making quality digital solutions <span className="serif-italic">practical</span> and accessible.
           </h1>
           <p className="editorial-lead">
-            Ardium is an independent, founder-operated technology and digital solutions company founded in India. We help individuals, creators, startups, and businesses turn real-world requirements into finished digital work.
+            A founder-led software and AI company built for real problems. We combine full-stack engineering, practical AI workflows, and creative production under one roof—with direct founder communication, transparent pricing, and clean code handover.
           </p>
         </div>
       </section>

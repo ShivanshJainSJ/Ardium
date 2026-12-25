@@ -22,13 +22,18 @@ function normalizeCategory(raw?: string): string | undefined {
 }
 
 const BUDGET_RANGES = [
-  'Under ₹2,000',
-  '₹2,000–₹5,000',
   '₹5,000–₹10,000',
   '₹10,000–₹25,000',
   '₹25,000–₹50,000',
   '₹50,000–₹1,00,000',
   'Above ₹1,00,000',
+  '₹3,000–₹8,000',
+  '₹8,000–₹15,000',
+  '₹15,000–₹30,000',
+  '₹30,000–₹60,000',
+  'Above ₹60,000',
+  '₹1,00,000–₹2,50,000',
+  'Above ₹2,50,000',
   'Not sure yet',
 ];
 
@@ -449,13 +454,26 @@ export default function ContactPage() {
               <div style={{ paddingTop: '18px', borderTop: '1px solid var(--border-light)' }}>
                 <span className="eyebrow-mono" style={{ marginBottom: '10px' }}>WHATSAPP</span>
                 <a
-                  href="https://wa.me/917900921775?text=Hi%20Ardium%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                  href={`https://wa.me/919616817576?text=${encodeURIComponent(
+                    `Hi Ardium, I'd like to discuss a ${formData.serviceCategory} project.${
+                      formData.description.trim() ? `\n\n${formData.description.trim()}` : ''
+                    }`
+                  )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-accent btn-full"
                 >
                   Chat on WhatsApp &rarr;
                 </a>
+              </div>
+
+              <div style={{ paddingTop: '18px', borderTop: '1px solid var(--border-light)' }}>
+                <span className="eyebrow-mono">REGISTRATION &amp; LOCATION</span>
+                <p style={{ fontSize: '13.5px', color: 'var(--ink-secondary)', marginTop: '8px', lineHeight: 1.6 }}>
+                  MSME (Udyam) Registered: <strong style={{ color: 'var(--ink-dark)' }}>UDYAM-HR-05-0222018</strong>
+                  <br />
+                  Gurugram, Haryana, India
+                </p>
               </div>
 
               <div style={{ paddingTop: '18px', borderTop: '1px solid var(--border-light)' }}>

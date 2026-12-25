@@ -10,6 +10,7 @@ import ServicesPage from './pages/ServicesPage';
 import HowItWorksPage from './pages/HowItWorksPage';
 import EstimatorPage from './pages/EstimatorPage';
 import AboutPage from './pages/AboutPage';
+import CareersPage from './pages/CareersPage';
 import ContactPage from './pages/ContactPage';
 import { SERVICE_CATEGORIES } from './data/services';
 
@@ -43,7 +44,11 @@ function useRouteMeta() {
     } else if (pathname === '/about') {
       title = 'About — Ardium';
       description =
-        'Ardium is an independent, founder-operated technology and digital solutions startup founded in India.';
+        'Ardium is an independent, founder-led software and AI company based in Gurugram, India.';
+    } else if (pathname === '/careers') {
+      title = 'Careers & Internships — Ardium';
+      description =
+        'Explore remote internship opportunities in Digital Marketing and Business Development at Ardium.';
     } else if (pathname === '/contact') {
       title = 'Start a Project — Ardium';
       description =
@@ -107,6 +112,7 @@ function AnimatedRoutes() {
         <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/estimator" element={<EstimatorPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/careers" element={<CareersPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/solutions" element={<Navigate to="/services" replace />} />
         <Route path="/studio" element={<Navigate to="/services" replace />} />

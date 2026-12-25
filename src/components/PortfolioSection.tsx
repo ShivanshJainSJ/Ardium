@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
-import { PORTFOLIO_PROJECTS } from '../data/portfolio';
+import { PORTFOLIO_PROJECTS, PRODUCT_AND_DEMO_CARDS } from '../data/portfolio';
 
 export default function PortfolioSection() {
   return (
@@ -136,6 +136,31 @@ export default function PortfolioSection() {
             </article>
           </Reveal>
         ))}
+
+        <Reveal delay={100}>
+          <div className="work-demos-grid" aria-label="Product builds and working demos">
+            {PRODUCT_AND_DEMO_CARDS.map((item) => (
+              <article key={item.id} className="work-demo-card">
+                <div className="work-demo-head">
+                  <span className="work-demo-tag">{item.tag}</span>
+                </div>
+                <h3 className="display-title" style={{ fontSize: '21px', marginTop: '12px' }}>
+                  {item.name}
+                </h3>
+                <p style={{ fontSize: '14px', color: 'var(--ink-light-secondary)', lineHeight: 1.6, marginTop: '10px', flex: 1 }}>
+                  {item.summary}
+                </p>
+                <div className="tech-chip-row" style={{ marginTop: '18px', marginBottom: 0 }} aria-label="Technology stack">
+                  {item.stack.map((tech) => (
+                    <span key={tech} className="tech-chip">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </Reveal>
 
         <Reveal delay={120}>
           <div className="work-honest-note">

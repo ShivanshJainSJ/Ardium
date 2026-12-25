@@ -93,16 +93,34 @@ const COMPLEXITY_LEVELS = [
   { id: 'Comprehensive', label: 'Comprehensive / Custom', desc: 'Full web/mobile app, custom software, or multi-service build.', weight: 3 },
 ];
 
-const BUDGET_RANGES = [
-  'Under ₹2,000',
-  '₹2,000–₹5,000',
-  '₹5,000–₹10,000',
-  '₹10,000–₹25,000',
-  '₹25,000–₹50,000',
-  '₹50,000–₹1,00,000',
-  'Above ₹1,00,000',
-  'Not sure yet',
-];
+function getBudgetRangesForService(service: string): string[] {
+  if (['Graphic Design', 'Video Production', 'Audio & Voice'].includes(service)) {
+    return [
+      '₹3,000–₹8,000',
+      '₹8,000–₹15,000',
+      '₹15,000–₹30,000',
+      '₹30,000–₹60,000',
+      'Above ₹60,000',
+      'Not sure yet',
+    ];
+  }
+  if (['Mobile App Development', 'Custom Software'].includes(service)) {
+    return [
+      '₹25,000–₹50,000',
+      '₹50,000–₹1,00,000',
+      '₹1,00,000–₹2,50,000',
+      'Above ₹2,50,000',
+      'Not sure yet',
+    ];
+  }
+  return [
+    '₹10,000–₹25,000',
+    '₹25,000–₹50,000',
+    '₹50,000–₹1,00,000',
+    'Above ₹1,00,000',
+    'Not sure yet',
+  ];
+}
 
 const TIMELINES = [
   'Flexible',
@@ -166,11 +184,16 @@ export default function EstimatorPage() {
   const [toast, setToast] = useState('');
 
   const availableFeatures = FEATURE_SUGGESTIONS[service] || FEATURE_SUGGESTIONS['Website Development'];
+  const budgetRanges = getBudgetRangesForService(service);
   const effort = getEffortAnalysis(complexity, features.length, addons.length, service);
 
   const handleServiceChange = (nextService: string) => {
     setService(nextService);
     setFeatures([]);
+    const nextBudgets = getBudgetRangesForService(nextService);
+    if (!nextBudgets.includes(budget)) {
+      setBudget('Not sure yet');
+    }
   };
 
   const toggleFeature = (feat: string) => {
@@ -209,7 +232,7 @@ export default function EstimatorPage() {
     window.setTimeout(() => setToast(''), 2500);
   };
 
-  const whatsappUrl = `https://wa.me/917900921775?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919616817576?text=${encodeURIComponent(
     `Hi Ardium, I used your Project Estimator:\n\n${compiledDescription}`
   )}`;
 
@@ -340,7 +363,7 @@ export default function EstimatorPage() {
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
                   >
-                    {BUDGET_RANGES.map((b) => (
+                    {budgetRanges.map((b) => (
                       <option key={b} value={b}>{b}</option>
                     ))}
                   </select>

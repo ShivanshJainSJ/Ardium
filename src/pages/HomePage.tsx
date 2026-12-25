@@ -90,7 +90,7 @@ export default function HomePage() {
               </div>
 
               <p className="hero-sig-sub">
-                Independent software and AI company. Websites, apps, custom software, AI, automation, and creative production.
+                Independent software and AI company. We build custom web &amp; mobile apps, business automations, AI systems, and digital media—alongside our own software products.
               </p>
 
               <div className="hero-cta-row">
@@ -163,17 +163,14 @@ export default function HomePage() {
               <div>
                 <span className="eyebrow-mono accent">ABOUT ARDIUM</span>
                 <h2 className="section-heading">
-                  A founder-operated technology company built for <span className="serif-italic">real</span> problems.
+                  A founder-led software and AI company built for <span className="serif-italic">real</span> problems.
                 </h2>
                 <div className="about-prose" style={{ marginTop: '24px' }}>
                   <p>
-                    Ardium is an independent technology and digital solutions company founded in India. We work directly with individuals, creators, startups, and businesses to turn requirements into finished websites, software, automation, and creative media.
+                    We combine full-stack engineering, practical AI workflows, and creative production under one roof—with direct founder communication, transparent pricing, and clean code handover.
                   </p>
                   <p>
-                    Getting dependable digital work built often feels either overpriced by large agencies or fragmented across disconnected freelancers. We bridge that gap by combining engineering, practical AI workflows, and creative production under one roof.
-                  </p>
-                  <p>
-                    You speak directly with the founders building your project—with honest scoping, transparent pricing, and clean handover.
+                    Ardium is an independent technology company founded in Gurugram, India. Getting dependable digital work built often feels either overpriced by large agencies or fragmented across disconnected freelancers—we bridge that gap with practical, founder-led execution.
                   </p>
                 </div>
                 <div style={{ marginTop: '26px' }}>
@@ -312,7 +309,7 @@ export default function HomePage() {
                 Start a Project &rarr;
               </Link>
               <a
-                href="https://wa.me/917900921775?text=Hi%20Ardium%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                href="https://wa.me/919616817576?text=Hi%20Ardium%2C%20I%27d%20like%20to%20discuss%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-outline"

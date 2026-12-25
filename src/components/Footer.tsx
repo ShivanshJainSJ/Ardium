@@ -27,6 +27,9 @@ export default function Footer() {
           <p className="footer-tagline">
             Your Ideas. Our Expertise. Real Solutions. An independent software, AI, and digital solutions company founded in India.
           </p>
+          <p className="footer-msme">
+            MSME (Udyam) Registered: UDYAM-HR-05-0222018 &bull; Gurugram, Haryana, India
+          </p>
         </div>
 
         <div>
@@ -40,6 +43,7 @@ export default function Footer() {
             <li><Link to="/how-it-works">How It Works</Link></li>
             <li><Link to="/estimator">Project Estimator</Link></li>
             <li><Link to="/about">About</Link></li>
+            <li><Link to="/careers">Careers</Link></li>
             <li><Link to="/contact">Contact</Link></li>
           </ul>
         </div>
@@ -80,7 +84,7 @@ export default function Footer() {
             </li>
             <li>
               <a
-                href="https://wa.me/917900921775?text=Hi%20Ardium%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                href="https://wa.me/919616817576?text=Hi%20Ardium%2C%20I%27d%20like%20to%20discuss%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
               >
