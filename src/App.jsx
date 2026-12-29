@@ -12,6 +12,7 @@ import EstimatorPage from './pages/EstimatorPage';
 import AboutPage from './pages/AboutPage';
 import CareersPage from './pages/CareersPage';
 import ContactPage from './pages/ContactPage';
+import WorkPage from './pages/Work';
 import { SERVICE_CATEGORIES } from './data/services';
 
 function useRouteMeta() {
@@ -49,6 +50,10 @@ function useRouteMeta() {
       title = 'Careers & Internships — Ardium';
       description =
         'Explore remote internship opportunities in Digital Marketing and Business Development at Ardium.';
+    } else if (pathname === '/work') {
+      title = 'Interactive Demo Studio (/work) — Ardium';
+      description =
+        'Explore 12 live interactive Ardium systems across custom websites, Flutter mobile apps, WhatsApp AI bots, bilingual audits, and brand kits.';
     } else if (pathname === '/contact') {
       title = 'Start a Project — Ardium';
       description =
@@ -113,6 +118,7 @@ function AnimatedRoutes() {
         <Route path="/estimator" element={<EstimatorPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/careers" element={<CareersPage />} />
+        <Route path="/work" element={<WorkPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/solutions" element={<Navigate to="/services" replace />} />
         <Route path="/studio" element={<Navigate to="/services" replace />} />

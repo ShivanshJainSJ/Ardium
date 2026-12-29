@@ -171,8 +171,11 @@ export default function PortfolioSection() {
               </p>
             </div>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              <Link to="/contact" className="btn btn-primary">
-                Start a Project &rarr;
+              <Link to="/work" className="btn btn-primary">
+                Open Live Demo Studio &rarr;
+              </Link>
+              <Link to="/contact" className="btn btn-outline">
+                Start a Project
               </Link>
               <Link to="/estimator" className="btn btn-outline">
                 Project Estimator

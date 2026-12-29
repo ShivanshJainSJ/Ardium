@@ -6,7 +6,7 @@ import { PillBase } from '@/components/ui/3d-adaptive-navigation-bar';
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
-  { label: 'Our Work', to: '/#work' },
+  { label: 'Our Work', to: '/work' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -19,8 +19,8 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const activePillId =
-    location.pathname === '/' && location.hash === '#work'
-      ? '/#work'
+    location.pathname.startsWith('/work')
+      ? '/work'
       : location.pathname.startsWith('/services')
       ? '/services'
       : NAV_ITEMS.find((i) => i.to === location.pathname)?.to ?? '/';
