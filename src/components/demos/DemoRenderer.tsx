@@ -4,7 +4,7 @@ import AureliaSkinDemo from './AureliaSkinDemo';
 import ArtisanCrustDemo from './ArtisanCrustDemo';
 import FormVaastuDemo from './FormVaastuDemo';
 import QuickBiteKiranaDemo from './QuickBiteKiranaDemo';
-import CreatorHubDemo from './CreatorHubDemo';
+import KinetixFitDemo from './KinetixFitDemo';
 import WhatsAppQuoteBotDemo from './WhatsAppQuoteBotDemo';
 import InstaReelFunnelDemo from './InstaReelFunnelDemo';
 import ArdiumAuditDemo from './ArdiumAuditDemo';
@@ -29,8 +29,9 @@ export default function DemoRenderer({ demoId, isCompact }: DemoRendererProps) {
       return <FormVaastuDemo isCompact={isCompact} />;
     case 'quickbite-kirana':
       return <QuickBiteKiranaDemo isCompact={isCompact} />;
+    case 'kinetix-fit':
     case 'creator-hub':
-      return <CreatorHubDemo isCompact={isCompact} />;
+      return <KinetixFitDemo isCompact={isCompact} />;
     case 'whatsapp-quote-bot':
       return <WhatsAppQuoteBotDemo isCompact={isCompact} />;
     case 'insta-reel-funnel':

@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
   { label: 'Our Work', to: '/work' },
+  { label: 'Free Audit', to: '/audit' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -21,6 +22,8 @@ export default function Navbar() {
   const activePillId =
     location.pathname.startsWith('/work')
       ? '/work'
+      : location.pathname.startsWith('/audit')
+      ? '/audit'
       : location.pathname.startsWith('/services')
       ? '/services'
       : NAV_ITEMS.find((i) => i.to === location.pathname)?.to ?? '/';
@@ -55,7 +58,7 @@ export default function Navbar() {
             activeId={activePillId}
             onSelect={(to) => navigate(to)}
             collapsedWidth={136}
-            expandedWidth={480}
+            expandedWidth={560}
             height={42}
           />
         </div>

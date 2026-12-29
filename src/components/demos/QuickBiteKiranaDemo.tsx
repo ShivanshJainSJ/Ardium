@@ -1,114 +1,156 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Home, Grid, MapPin, Tag, ShoppingCart, Plus, Bell, Navigation } from 'lucide-react';
+import { Home, Search, MapPin, Tag, Plus, Minus, Bell, Navigation, Wifi, Battery, Zap } from 'lucide-react';
+import EditorialImage from './EditorialImage';
 
 interface Props {
   isCompact?: boolean;
 }
 
-const CATEGORIES = ['All', 'Fresh Dairy', 'Atta & Dal', 'Snacks'];
+const CATEGORIES = ['All', 'Fresh Dairy', 'Artisan Bakery', 'Snacks'];
 
 const ITEMS = [
-  { id: 'milk', name: 'A2 Gir Cow Milk (1L)', cat: 'Fresh Dairy', price: 92, time: '8 mins' },
-  { id: 'atta', name: 'Chakki Fresh Atta (5kg)', cat: 'Atta & Dal', price: 245, time: '10 mins' },
-  { id: 'paneer', name: 'Malai Paneer (200g)', cat: 'Fresh Dairy', price: 98, time: '8 mins' },
-  { id: 'makhana', name: 'Roasted Peri-Peri Makhana', cat: 'Snacks', price: 115, time: '10 mins' },
+  {
+    id: 'milk',
+    name: 'A2 Gir Cow Milk',
+    unit: '1 Litre Bottle',
+    cat: 'Fresh Dairy',
+    price: 92,
+    time: '8m',
+    photo: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80',
+  },
+  {
+    id: 'atta',
+    name: 'Sourdough Loaf',
+    unit: '450g Fresh',
+    cat: 'Artisan Bakery',
+    price: 210,
+    time: '10m',
+    photo: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80',
+  },
+  {
+    id: 'paneer',
+    name: 'Malai Paneer',
+    unit: '200g Pack',
+    cat: 'Fresh Dairy',
+    price: 98,
+    time: '8m',
+    photo: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=400&q=80',
+  },
+  {
+    id: 'makhana',
+    name: 'Peri-Peri Makhana',
+    unit: '90g Jar',
+    cat: 'Snacks',
+    price: 115,
+    time: '10m',
+    photo: 'https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=400&q=80',
+  },
 ];
 
 export default function QuickBiteKiranaDemo({ isCompact = false }: Props) {
-  const [tab, setTab] = useState<'Home' | 'Catalog' | 'Track' | 'Offers'>('Home');
+  const [tab, setTab] = useState<'Home' | 'Browse' | 'Track' | 'Offers'>('Home');
   const [cat, setCat] = useState('All');
-  const [cartCount, setCartCount] = useState(2);
-  const [cartTotal, setCartTotal] = useState(337);
+  const [quantities, setQuantities] = useState<Record<string, number>>({ milk: 1, atta: 1 });
   const [toast, setToast] = useState<string | null>(null);
   const [riderPct, setRiderPct] = useState(68);
 
   const visibleItems = cat === 'All' ? ITEMS : ITEMS.filter((i) => i.cat === cat);
 
-  const handleAdd = (item: (typeof ITEMS)[0]) => {
-    setCartCount((c) => c + 1);
-    setCartTotal((t) => t + item.price);
-    setToast(`Added ${item.name} • ETA ${item.time}`);
-    setTimeout(() => setToast(null), 2200);
+  const updateQty = (item: (typeof ITEMS)[0], delta: number) => {
+    setQuantities((prev) => {
+      const next = Math.max(0, (prev[item.id] || 0) + delta);
+      if (delta > 0) {
+        setToast(`Added ${item.name} • ETA ${item.time}`);
+        setTimeout(() => setToast(null), 1800);
+      }
+      return { ...prev, [item.id]: next };
+    });
   };
+
+  const totalCount = Object.values(quantities).reduce((a, b) => a + b, 0);
+  const totalAmount = ITEMS.reduce((sum, item) => sum + (quantities[item.id] || 0) * item.price, 0);
 
   const phoneContent = (
     <div
       style={{
-        background: '#FFFFFF',
-        color: '#064E3B',
+        background: '#F8FAFC',
+        color: '#0F172A',
         fontFamily: 'var(--font-body)',
         display: 'flex',
         flexDirection: 'column',
         height: isCompact ? '100%' : '680px',
-        minHeight: '580px',
+        minHeight: '590px',
         position: 'relative',
       }}
     >
-      {/* Top Status & App Bar */}
+      {/* Dynamic Island + Status Bar */}
       <div
         style={{
           background: '#064E3B',
           color: '#FFFFFF',
-          padding: '14px 16px',
+          padding: '8px 18px 4px',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
+          fontSize: '11px',
+          fontWeight: 600,
         }}
       >
-        <div>
-          <div style={{ fontSize: '10px', opacity: 0.8, letterSpacing: '0.08em' }}>
-            DELIVERING IN 10 MINS
-          </div>
-          <div style={{ fontWeight: 700, fontSize: '14px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <MapPin size={13} color="#34D399" /> Sector 56, Gurugram
-          </div>
+        <span>9:41</span>
+        <div style={{ width: '74px', height: '18px', borderRadius: '999px', background: '#022C22', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', fontSize: '9px', color: '#34D399' }}>
+          <Zap size={9} fill="#34D399" /> 9 MINS
         </div>
-
-        <motion.div
-          key={cartCount}
-          initial={{ scale: 0.75 }}
-          animate={{ scale: 1 }}
-          transition={{ type: 'spring', stiffness: 450, damping: 16 }}
-          style={{
-            background: '#10B981',
-            color: '#022C22',
-            padding: '6px 11px',
-            borderRadius: '999px',
-            fontWeight: 700,
-            fontSize: '12px',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '5px',
-          }}
-        >
-          <ShoppingCart size={13} />
-          <span>{cartCount} &bull; ₹{cartTotal}</span>
-        </motion.div>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+          <Wifi size={12} />
+          <Battery size={14} />
+        </div>
       </div>
 
-      {/* Push Notification Toast */}
+      {/* Location Header */}
+      <div
+        style={{
+          background: 'linear-gradient(180deg, #064E3B 0%, #047857 100%)',
+          color: '#FFFFFF',
+          padding: '8px 16px 14px',
+          borderRadius: '0 0 22px 22px',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div>
+            <div style={{ fontSize: '10px', opacity: 0.8, letterSpacing: '0.08em' }}>HOME &bull; SECTOR 56</div>
+            <div style={{ fontWeight: 700, fontSize: '14.5px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <MapPin size={13} color="#34D399" /> Gurugram, HR
+            </div>
+          </div>
+          <div style={{ padding: '6px 11px', borderRadius: '999px', background: 'rgba(255,255,255,0.14)', fontSize: '11px', fontWeight: 600 }}>
+            ₹0 Delivery
+          </div>
+        </div>
+      </div>
+
+      {/* Toast */}
       <AnimatePresence>
         {toast && (
           <motion.div
-            initial={{ opacity: 0, y: -14 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
+            exit={{ opacity: 0, y: -12 }}
             style={{
               position: 'absolute',
-              top: '68px',
+              top: '94px',
               left: '14px',
               right: '14px',
-              zIndex: 20,
-              background: '#022C22',
+              zIndex: 25,
+              background: '#0F172A',
               color: '#ECFDF5',
               padding: '9px 12px',
-              borderRadius: '10px',
+              borderRadius: '12px',
               fontSize: '12px',
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              boxShadow: '0 10px 24px rgba(0,0,0,0.2)',
+              boxShadow: '0 14px 28px rgba(0,0,0,0.22)',
             }}
           >
             <Bell size={14} color="#34D399" />
@@ -117,26 +159,19 @@ export default function QuickBiteKiranaDemo({ isCompact = false }: Props) {
         )}
       </AnimatePresence>
 
-      {/* Main Body */}
-      <div style={{ flex: 1, overflowY: 'auto', padding: '14px 16px' }}>
+      {/* Scrollable Body */}
+      <div style={{ flex: 1, overflowY: 'auto', padding: '14px 14px 86px' }}>
         {tab === 'Track' ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <div style={{ fontWeight: 700, fontSize: '16px' }}>Live Rider Tracker</div>
-            <div
-              style={{
-                background: '#ECFDF5',
-                border: '1px solid #A7F3D0',
-                borderRadius: '14px',
-                padding: '16px',
-              }}
-            >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ fontWeight: 700, fontSize: '16px' }}>Live Rider GPS</div>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '16px' }}>
               <svg viewBox="0 0 300 130" style={{ width: '100%', height: 'auto' }}>
-                <path d="M20 100 Q90 25 160 72 T280 32" fill="none" stroke="#A7F3D0" strokeWidth="6" strokeLinecap="round" />
+                <path d="M20 100 Q90 25 160 72 T280 32" fill="none" stroke="#D1FAE5" strokeWidth="7" strokeLinecap="round" />
                 <motion.path
                   d="M20 100 Q90 25 160 72 T280 32"
                   fill="none"
                   stroke="#10B981"
-                  strokeWidth="6"
+                  strokeWidth="7"
                   strokeLinecap="round"
                   initial={{ pathLength: 0.2 }}
                   animate={{ pathLength: riderPct / 100 }}
@@ -144,37 +179,41 @@ export default function QuickBiteKiranaDemo({ isCompact = false }: Props) {
                 <circle cx="20" cy="100" r="7" fill="#064E3B" />
                 <circle cx="280" cy="32" r="7" fill="#10B981" />
               </svg>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px' }}>
-                <span style={{ fontSize: '12.5px', fontWeight: 600 }}>Rohan (2-Wheeler) &bull; 4 mins away</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '10px' }}>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '13px' }}>Rohan is 320m away</div>
+                  <div style={{ fontSize: '11px', color: '#64748B' }}>Arriving in 3 mins</div>
+                </div>
                 <button
                   type="button"
                   onClick={() => setRiderPct((p) => (p >= 96 ? 40 : p + 14))}
                   style={{
-                    padding: '5px 10px',
-                    borderRadius: '8px',
+                    padding: '7px 12px',
+                    borderRadius: '10px',
                     border: 'none',
                     background: '#064E3B',
                     color: '#FFFFFF',
-                    fontSize: '11px',
+                    fontSize: '11.5px',
+                    fontWeight: 600,
                     cursor: 'pointer',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
                   }}
                 >
-                  <Navigation size={11} /> Ping ETA
+                  <Navigation size={11} /> Ping
                 </button>
               </div>
             </div>
           </div>
         ) : tab === 'Offers' ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div style={{ fontWeight: 700, fontSize: '16px' }}>Neighbourhood Deals</div>
+            <div style={{ fontWeight: 700, fontSize: '16px' }}>Flash Coupons</div>
             {[
-              { code: 'KIRANA50', desc: 'Flat ₹50 off on orders above ₹499' },
-              { code: 'MORNINGMILK', desc: 'Free 7 AM dairy subscription trial' },
+              { code: 'QUICK50', desc: 'Flat ₹50 off on orders above ₹499' },
+              { code: 'DAIRY7AM', desc: 'Free 7 AM milk & bread subscription trial' },
             ].map((o) => (
-              <div key={o.code} style={{ padding: '14px', borderRadius: '12px', border: '1px dashed #10B981', background: '#ECFDF5' }}>
+              <div key={o.code} style={{ padding: '14px', borderRadius: '14px', border: '1px dashed #10B981', background: '#ECFDF5' }}>
                 <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '13px', color: '#064E3B' }}>{o.code}</div>
                 <div style={{ fontSize: '12.5px', color: '#047857', marginTop: '4px' }}>{o.desc}</div>
               </div>
@@ -182,87 +221,189 @@ export default function QuickBiteKiranaDemo({ isCompact = false }: Props) {
           </div>
         ) : (
           <>
-            {/* Swipeable Category Pills */}
-            <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '10px' }}>
-              {CATEGORIES.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => setCat(c)}
-                  style={{
-                    padding: '6px 12px',
-                    borderRadius: '999px',
-                    border: `1px solid ${cat === c ? '#064E3B' : '#D1FAE5'}`,
-                    background: cat === c ? '#064E3B' : '#ECFDF5',
-                    color: cat === c ? '#FFFFFF' : '#064E3B',
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    whiteSpace: 'nowrap',
-                    cursor: 'pointer',
-                  }}
-                >
-                  {c}
-                </button>
-              ))}
+            {/* Flash Promo Bento Card */}
+            <div
+              style={{
+                background: 'linear-gradient(135deg, #064E3B 0%, #0F766E 100%)',
+                borderRadius: '16px',
+                padding: '14px',
+                color: '#FFFFFF',
+                marginBottom: '12px',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: '#6EE7B7' }}>MORNING DROP</div>
+                <div style={{ fontWeight: 700, fontSize: '15px', marginTop: '2px' }}>Fresh Farm &amp; Bakery</div>
+                <div style={{ fontSize: '11.5px', opacity: 0.85 }}>20% off first 3 orders</div>
+              </div>
+              <span style={{ padding: '6px 10px', borderRadius: '10px', background: '#10B981', color: '#022C22', fontWeight: 800, fontSize: '11px' }}>
+                QUICK20
+              </span>
             </div>
 
-            {/* Product Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginTop: '6px' }}>
-              {visibleItems.map((item) => (
-                <div
-                  key={item.id}
-                  style={{
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '12px',
-                    padding: '12px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '10px',
-                    background: '#FFFFFF',
-                  }}
-                >
-                  <div>
-                    <div style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', color: '#10B981', fontWeight: 600 }}>
-                      {item.time}
+            {/* Category Pills */}
+            <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', paddingBottom: '10px' }}>
+              {CATEGORIES.map((c) => {
+                const active = cat === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setCat(c)}
+                    style={{
+                      position: 'relative',
+                      padding: '6px 12px',
+                      borderRadius: '999px',
+                      border: `1px solid ${active ? '#064E3B' : '#E2E8F0'}`,
+                      background: 'transparent',
+                      color: active ? '#FFFFFF' : '#334155',
+                      fontSize: '11.5px',
+                      fontWeight: 600,
+                      whiteSpace: 'nowrap',
+                      cursor: 'pointer',
+                      zIndex: 1,
+                    }}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="qbCatPill2"
+                        transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                        style={{ position: 'absolute', inset: 0, borderRadius: '999px', background: '#064E3B', zIndex: -1 }}
+                      />
+                    )}
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* 2-Column Tactile Product Cards */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+              {visibleItems.map((item) => {
+                const qty = quantities[item.id] || 0;
+                return (
+                  <motion.div
+                    layout
+                    key={item.id}
+                    style={{
+                      background: '#FFFFFF',
+                      borderRadius: '16px',
+                      padding: '9px',
+                      border: '1px solid #E2E8F0',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '7px',
+                    }}
+                  >
+                    <div style={{ position: 'relative' }}>
+                      <EditorialImage
+                        src={item.photo}
+                        alt={item.name}
+                        fallbackGradient="#ECFDF5"
+                        style={{ height: '86px', borderRadius: '11px' }}
+                        scaleIn={false}
+                      />
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: '6px',
+                          left: '6px',
+                          padding: '2px 6px',
+                          borderRadius: '6px',
+                          background: 'rgba(255,255,255,0.9)',
+                          fontSize: '9.5px',
+                          fontWeight: 700,
+                          color: '#064E3B',
+                        }}
+                      >
+                        ⚡ {item.time}
+                      </span>
                     </div>
-                    <div style={{ fontWeight: 600, fontSize: '13px', color: '#0F172A', marginTop: '3px' }}>
-                      {item.name}
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: '12.5px', lineHeight: 1.2 }}>{item.name}</div>
+                      <div style={{ fontSize: '10.5px', color: '#64748B', marginTop: '2px' }}>{item.unit}</div>
                     </div>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontWeight: 700, fontSize: '14px' }}>₹{item.price}</span>
-                    <button
-                      type="button"
-                      onClick={() => handleAdd(item)}
-                      style={{
-                        width: '28px',
-                        height: '28px',
-                        borderRadius: '8px',
-                        border: 'none',
-                        background: '#10B981',
-                        color: '#FFFFFF',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      <Plus size={15} />
-                    </button>
-                  </div>
-                </div>
-              ))}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
+                      <span style={{ fontWeight: 800, fontSize: '13.5px' }}>₹{item.price}</span>
+                      {qty === 0 ? (
+                        <button
+                          type="button"
+                          onClick={() => updateQty(item, 1)}
+                          style={{
+                            padding: '5px 12px',
+                            borderRadius: '8px',
+                            border: '1px solid #10B981',
+                            background: '#ECFDF5',
+                            color: '#064E3B',
+                            fontWeight: 700,
+                            fontSize: '11.5px',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          ADD
+                        </button>
+                      ) : (
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: '#064E3B', color: '#FFFFFF', padding: '4px 8px', borderRadius: '8px', fontSize: '12px', fontWeight: 700 }}>
+                          <button type="button" onClick={() => updateQty(item, -1)} style={{ background: 'none', border: 'none', color: '#FFFFFF', cursor: 'pointer', display: 'flex' }}>
+                            <Minus size={12} />
+                          </button>
+                          <span>{qty}</span>
+                          <button type="button" onClick={() => updateQty(item, 1)} style={{ background: 'none', border: 'none', color: '#FFFFFF', cursor: 'pointer', display: 'flex' }}>
+                            <Plus size={12} />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           </>
         )}
       </div>
 
-      {/* Bottom 4-Tab Flutter Nav */}
+      {/* Floating Cart Pill */}
+      {totalCount > 0 && (
+        <motion.div
+          initial={{ y: 12, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          onClick={() => setTab('Track')}
+          style={{
+            position: 'absolute',
+            bottom: '64px',
+            left: '14px',
+            right: '14px',
+            background: '#064E3B',
+            color: '#FFFFFF',
+            borderRadius: '14px',
+            padding: '10px 14px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            boxShadow: '0 14px 28px rgba(6, 78, 59, 0.35)',
+            cursor: 'pointer',
+          }}
+        >
+          <span style={{ fontSize: '12.5px', fontWeight: 600 }}>
+            {totalCount} items &bull; <strong>₹{totalAmount}</strong>
+          </span>
+          <span style={{ fontSize: '12px', fontWeight: 700, color: '#34D399' }}>Track / Checkout &rarr;</span>
+        </motion.div>
+      )}
+
+      {/* Frosted Bottom Dock */}
       <nav
         style={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          background: 'rgba(255,255,255,0.9)',
+          backdropFilter: 'blur(12px)',
           borderTop: '1px solid #E2E8F0',
-          background: '#FFFFFF',
           display: 'grid',
           gridTemplateColumns: 'repeat(4, 1fr)',
           padding: '8px 4px',
@@ -271,7 +412,7 @@ export default function QuickBiteKiranaDemo({ isCompact = false }: Props) {
         {(
           [
             { id: 'Home', icon: Home },
-            { id: 'Catalog', icon: Grid },
+            { id: 'Browse', icon: Search },
             { id: 'Track', icon: MapPin },
             { id: 'Offers', icon: Tag },
           ] as const
@@ -291,7 +432,7 @@ export default function QuickBiteKiranaDemo({ isCompact = false }: Props) {
                 gap: '3px',
                 color: active ? '#064E3B' : '#94A3B8',
                 fontWeight: active ? 700 : 500,
-                fontSize: '11px',
+                fontSize: '10.5px',
                 cursor: 'pointer',
               }}
             >
@@ -320,37 +461,20 @@ export default function QuickBiteKiranaDemo({ isCompact = false }: Props) {
     >
       <div style={{ color: '#064E3B' }}>
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.12em', color: '#047857' }}>
-          FLUTTER CROSS-PLATFORM &bull; ANDROID + iOS
+          FLUTTER QUICK-COMMERCE &bull; ANDROID + iOS
         </span>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '38px', lineHeight: 1.08, marginTop: '10px' }}>
           QuickBite &amp; Kirana Store App
         </h2>
         <p style={{ marginTop: '12px', fontSize: '15px', lineHeight: 1.65, color: '#065F46', maxWidth: '46ch' }}>
-          Built for local supermarkets, pharmacies, and cloud kitchens—zero aggregator commissions,
-          instant UPI checkout, and live rider tracking.
+          Modern 10-minute delivery UX for local supermarkets, bakeries, and pharmacies—zero
+          aggregator fees, UPI checkout, and live GPS rider tracking.
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '20px' }}>
-          {['Tap + to test spring cart', 'Switch to Track tab for live map', 'Push notification toasts'].map((f) => (
-            <span
-              key={f}
-              style={{
-                padding: '7px 12px',
-                borderRadius: '999px',
-                background: '#FFFFFF',
-                border: '1px solid #A7F3D0',
-                fontSize: '12.5px',
-                fontWeight: 500,
-              }}
-            >
-              {f}
-            </span>
-          ))}
-        </div>
       </div>
 
       <div
         style={{
-          borderRadius: '34px',
+          borderRadius: '38px',
           overflow: 'hidden',
           border: '7px solid #064E3B',
           boxShadow: '0 28px 60px rgba(6, 78, 59, 0.28)',

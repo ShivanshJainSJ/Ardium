@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Sun, Moon, Layers, Ruler } from 'lucide-react';
+import EditorialImage from './EditorialImage';
 
 interface Props {
   isCompact?: boolean;
@@ -13,6 +14,7 @@ const MATERIALS = [
     ratePerSqft: 3450,
     swatch: 'linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 50%, #CBD5E1 100%)',
     spec: '20mm Bookmatched Italian Slab',
+    photo: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85',
   },
   {
     id: 'teak',
@@ -20,6 +22,7 @@ const MATERIALS = [
     ratePerSqft: 2950,
     swatch: 'linear-gradient(135deg, #854D27 0%, #5C3317 60%, #3E210D 100%)',
     spec: 'Kiln-Seasoned Acoustic Louvers',
+    photo: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85',
   },
   {
     id: 'brass',
@@ -27,6 +30,7 @@ const MATERIALS = [
     ratePerSqft: 4100,
     swatch: 'linear-gradient(135deg, #EAB308 0%, #CA8A04 55%, #854D0E 100%)',
     spec: '304 Stainless Inlay Trim',
+    photo: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=85',
   },
 ];
 
@@ -129,10 +133,10 @@ export default function FormVaastuDemo({ isCompact = false }: Props) {
           borderBottom: `1px solid ${isEvening ? 'rgba(255,255,255,0.14)' : '#E4E4E7'}`,
         }}
       >
-        {/* Left: Self-Drawing SVG Floorplan */}
+        {/* Left: Real Travertine/Timber Architecture Photo + Self-Drawing SVG Floorplan */}
         <div
           style={{
-            padding: isCompact ? '20px 18px' : '32px 36px',
+            padding: isCompact ? '20px 18px' : '28px 36px',
             borderRight: isCompact ? 'none' : `1px solid ${isEvening ? 'rgba(255,255,255,0.14)' : '#E4E4E7'}`,
           }}
         >
@@ -142,60 +146,95 @@ export default function FormVaastuDemo({ isCompact = false }: Props) {
           <h1
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: isCompact ? '28px' : '38px',
+              fontSize: isCompact ? '28px' : '36px',
               lineHeight: 1.08,
-              marginTop: '10px',
+              marginTop: '8px',
             }}
           >
             Turnkey residences engineered to the millimetre.
           </h1>
 
+          {/* Architectural Photography with 5600K/2700K Color Temperature Filter */}
+          <div
+            style={{
+              marginTop: '16px',
+              height: isCompact ? '170px' : '210px',
+              position: 'relative',
+              border: `1px solid ${isEvening ? 'rgba(255,255,255,0.16)' : '#E4E4E7'}`,
+              filter: isEvening ? 'sepia(0.28) brightness(0.86)' : 'none',
+              transition: 'filter 0.45s ease',
+            }}
+          >
+            <EditorialImage
+              key={material.id}
+              src={material.photo}
+              alt={material.name}
+              fallbackGradient="linear-gradient(135deg, #E4E4E7, #A1A1AA)"
+              style={{ width: '100%', height: '100%' }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                bottom: '10px',
+                left: '10px',
+                background: 'rgba(10,10,10,0.72)',
+                backdropFilter: 'blur(8px)',
+                color: '#FFFFFF',
+                padding: '4px 10px',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '10px',
+              }}
+            >
+              {material.name.toUpperCase()} &bull; {isEvening ? '2700K WARM' : '5600K DAYLIGHT'}
+            </div>
+          </div>
+
           {/* Self-drawing SVG Floorplan */}
           <div
             style={{
-              marginTop: '20px',
+              marginTop: '14px',
               border: `1px solid ${isEvening ? 'rgba(255,255,255,0.16)' : '#E4E4E7'}`,
-              padding: '16px',
+              padding: '12px',
               background: isEvening ? 'rgba(245, 158, 11, 0.05)' : '#FAFAFA',
             }}
           >
-            <svg viewBox="0 0 360 150" style={{ width: '100%', height: 'auto', display: 'block' }}>
+            <svg viewBox="0 0 360 120" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <motion.rect
-                x="16"
-                y="16"
-                width="328"
-                height="118"
+                x="14"
+                y="12"
+                width="332"
+                height="96"
                 fill="none"
                 stroke={isEvening ? '#F59E0B' : '#0A0A0A'}
                 strokeWidth="1.5"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
-                transition={{ duration: 1.2, ease: 'easeInOut' }}
+                transition={{ duration: 1.1, ease: 'easeInOut' }}
               />
               <motion.path
-                d="M140 16 L140 134 M140 74 L344 74 M240 16 L240 74"
+                d="M140 12 L140 108 M140 60 L346 60 M240 12 L240 60"
                 fill="none"
                 stroke={isEvening ? '#F5EFE6' : '#0A0A0A'}
                 strokeWidth="1.2"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
-                transition={{ duration: 1.4, delay: 0.3, ease: 'easeInOut' }}
+                transition={{ duration: 1.3, delay: 0.25, ease: 'easeInOut' }}
               />
-              <text x="28" y="38" fill={isEvening ? '#F5EFE6' : '#52525B'} fontSize="9" fontFamily="monospace">
+              <text x="26" y="34" fill={isEvening ? '#F5EFE6' : '#52525B'} fontSize="9" fontFamily="monospace">
                 LIVING PAVILION 24&apos;×18&apos;
               </text>
-              <text x="152" y="38" fill={isEvening ? '#F5EFE6' : '#52525B'} fontSize="9" fontFamily="monospace">
+              <text x="152" y="34" fill={isEvening ? '#F5EFE6' : '#52525B'} fontSize="9" fontFamily="monospace">
                 COURTYARD
               </text>
-              <text x="152" y="98" fill={isEvening ? '#F5EFE6' : '#52525B'} fontSize="9" fontFamily="monospace">
+              <text x="152" y="84" fill={isEvening ? '#F5EFE6' : '#52525B'} fontSize="9" fontFamily="monospace">
                 MASTER SUITE + DECK
               </text>
             </svg>
           </div>
         </div>
 
-        {/* Right: Material Swatch Switcher + Live Turnkey BOQ Calculator */}
-        <div style={{ padding: isCompact ? '20px 18px' : '32px 36px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+        {/* Right: Sticky Material Swatch Switcher + Live Turnkey BOQ Calculator */}
+        <div style={{ padding: isCompact ? '20px 18px' : '28px 36px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-mono)', fontSize: '11px', opacity: 0.7 }}>
               <Layers size={13} /> PRIMARY FINISH PALETTE
@@ -246,7 +285,6 @@ export default function FormVaastuDemo({ isCompact = false }: Props) {
             />
           </div>
 
-          {/* Live BOQ & Timeline Readout */}
           <div
             style={{
               border: `1px solid ${isEvening ? 'rgba(255,255,255,0.18)' : '#0A0A0A'}`,
