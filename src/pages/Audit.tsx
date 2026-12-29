@@ -49,33 +49,69 @@ export default function AuditPage() {
     setIsScanning(true);
     setSearchParams({ url: domain });
 
-    // Optional live API hook (decoupled from ardium-audit repo)
-    const apiBase =
+    const API_BASE = (
       (import.meta.env.VITE_AUDIT_API_URL as string | undefined) ||
-      (typeof process !== 'undefined' ? process.env?.NEXT_PUBLIC_AUDIT_API_URL : undefined);
+      'https://audit.ardium.tech'
+    ).replace(/\/$/, '');
 
-    const apiPromise = (async () => {
-      if (!apiBase) return null;
+    console.log('[Ardium Audit] Calling live API:', API_BASE);
+
+    const apiPromise = (async (): Promise<Record<string, any> | null> => {
       try {
-        const endpoint = `${apiBase.replace(/\/$/, '')}/api/scan`;
+        const endpoint = `${API_BASE}/api/scan`;
+        const bodyPayload: Record<string, any> = { url: normalized };
+        const turnstileKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
+        if (turnstileKey) {
+          const widgetToken =
+            (document.querySelector('input[name="cf-turnstile-response"]') as HTMLInputElement | null)
+              ?.value || '';
+          bodyPayload.turnstile_token = widgetToken;
+        }
+
         const controller = new AbortController();
-        const tid = window.setTimeout(() => controller.abort(), 8000);
+        const tid = window.setTimeout(() => controller.abort(), 12000);
         const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url: normalized, language: 'en' }),
+          body: JSON.stringify(bodyPayload),
           signal: controller.signal,
         });
         window.clearTimeout(tid);
         if (!res.ok) return null;
-        const json = await res.json();
-        return json && typeof json === 'object' ? (json as Record<string, any>) : null;
+        const json = (await res.json()) as Record<string, any>;
+
+        const jobId = json?.job_id || json?.scan_id || json?.id;
+        const status = String(json?.status || '').toLowerCase();
+
+        if (jobId && (status === 'queued' || status === 'running' || status === 'pending')) {
+          for (let attempt = 0; attempt < 30; attempt += 1) {
+            await new Promise((r) => window.setTimeout(r, 2000));
+            const pollCtrl = new AbortController();
+            const pollTid = window.setTimeout(() => pollCtrl.abort(), 8000);
+            const pollRes = await fetch(`${API_BASE}/api/scan/${encodeURIComponent(String(jobId))}`, {
+              signal: pollCtrl.signal,
+            });
+            window.clearTimeout(pollTid);
+            if (!pollRes.ok) return null;
+            const pollJson = (await pollRes.json()) as Record<string, any>;
+            const pollStatus = String(pollJson?.status || '').toLowerCase();
+            if (pollStatus === 'completed' || pollStatus === 'done') {
+              return pollJson;
+            }
+            if (pollStatus === 'failed' || pollStatus === 'error') {
+              return null;
+            }
+          }
+          return null;
+        }
+
+        return json && typeof json === 'object' ? json : null;
       } catch {
         return null;
       }
     })();
 
-    // Sequential 4-stage scan theater animation (~2.2s total)
+    // Sequential 4-stage scan theater animation (~2.2s minimum)
     const stageTimes = [500, 1050, 1600];
     stageTimes.forEach((ms, idx) => {
       const id = window.setTimeout(() => {
@@ -84,14 +120,16 @@ export default function AuditPage() {
       timerIdsRef.current.push(id);
     });
 
-    const finishId = window.setTimeout(async () => {
-      const apiPayload = await apiPromise;
-      const finalReport = buildDeterministicAudit(normalized, domain, apiPayload);
-      setActiveStageIndex(4);
-      setIsScanning(false);
-      setReport(finalReport);
-    }, 2200);
-    timerIdsRef.current.push(finishId);
+    const minDelayPromise = new Promise<void>((resolve) => {
+      const id = window.setTimeout(resolve, 2200);
+      timerIdsRef.current.push(id);
+    });
+
+    const [apiPayload] = await Promise.all([apiPromise, minDelayPromise]);
+    const finalReport = buildDeterministicAudit(normalized, domain, apiPayload);
+    setActiveStageIndex(4);
+    setIsScanning(false);
+    setReport(finalReport);
   };
 
   // Support /audit?url=example.com prefill & auto-scan
